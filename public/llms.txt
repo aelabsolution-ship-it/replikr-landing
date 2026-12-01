@@ -1,0 +1,27 @@
+# Hybana
+
+> Hybana est un outil en ligne, en français, qui transforme l'expertise d'une entreprise en publications pour les réseaux sociaux. On lui donne un document, une vidéo ou une note vocale ; il rédige et illustre des posts à la voix de l'entreprise. Rien n'est publié sans validation.
+
+Hybana est édité par Aelab Solution (https://www.aelabsolution.com), organisme de formation IA et réseaux sociaux dirigé par Ludovic Nédélec.
+
+## Ce que fait Hybana
+- Part des contenus que l'entreprise a déjà : support de formation, fiche méthode, présentation d'offre, vidéo, note vocale.
+- Rédige des posts, des carrousels, des infographies, des textes pour vidéo courte et des visuels, à partir d'un profil (cible, ton, sujets, ce qu'on ne veut jamais lire).
+- Planifie une semaine de publications en une fois. L'utilisateur relit et ajuste avant toute publication.
+
+## Pour qui
+- Indépendants, formateurs, coachs et dirigeants de PME qui vendent leur savoir-faire et manquent de temps pour publier : https://www.hybana.com
+- Réseaux de points de vente, franchises et entreprises multi-sites : chaque point de vente envoie une info (note vocale ou trois lignes), Hybana prépare le post aux couleurs de la marque, le siège valide avant publication : https://www.hybana.com/entreprises
+
+## Essai et tarifs
+Essai gratuit de 7 jours. Les formules payantes sont présentées dans l'application : https://app.hybana.com
+
+## Pages clés
+- [Accueil](https://www.hybana.com/) : présentation, exemples de publications, FAQ
+- [Entreprises et réseaux](https://www.hybana.com/entreprises) : Hybana pour les réseaux de points de vente, démo sur rendez-vous
+- [Affiliation](https://www.hybana.com/affiliation) : programme de recommandation
+- [Éditeur : Aelab Solution](https://www.aelabsolution.com/)
+- [Mentions légales](https://www.aelabsolution.com/mentions-legales)
+
+## Ancien nom
+Hybana s'appelait auparavant Replikr (replikr.io).
