@@ -20,9 +20,11 @@ const interFont = Inter({ subsets: ["latin"], variable: "--font-inter", display:
 const brandFont = Figtree({ subsets: ["latin"], weight: ["500"], variable: "--font-brand", display: "swap" });
 const monoFont = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-ibm-plex", display: "swap" });
 
-const title = "Hybana : faites connaître votre expertise";
+// Titre et description visent les indépendants et formateurs (décision de Ludovic du 2026-12-02,
+// « Plutot les indépendant pour Hybana ») ; le H1 de la page reste celui qu'il a choisi.
+const title = "Hybana : vos supports et vidéos en posts LinkedIn";
 const promesse = "Vos futurs clients sont sur les réseaux. Vous, vous n’avez pas le temps d’y être.";
-const description = "Hybana transforme votre expertise en posts et en images pour attirer vos futurs clients. Partez de vos documents, vidéos ou notes vocales.";
+const description = "Formateurs, coachs, consultants : Hybana transforme vos supports, vidéos et notes vocales en posts LinkedIn et Instagram qui gardent votre style.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hybana.com"), title, description,
