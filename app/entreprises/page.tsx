@@ -4,6 +4,7 @@ import path from "node:path";
 import LandingEnhancements from "@/components/LandingEnhancements";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import EntreprisesDemos from "@/components/EntreprisesDemos";
+import SoftwareJsonLd from "@/components/SoftwareJsonLd";
 import "../affiliation.css";
 import "../entreprises.css";
 
@@ -26,6 +27,7 @@ if (!parts) throw new Error("Entreprises page must contain one main element");
 
 export default function EntreprisesPage() {
   return <>
+    <SoftwareJsonLd withFaq={false} />
     <div dangerouslySetInnerHTML={{ __html: parts![1] }} />
     <main>
       <div dangerouslySetInnerHTML={{ __html: parts![2] }} style={{ display: "contents" }} />

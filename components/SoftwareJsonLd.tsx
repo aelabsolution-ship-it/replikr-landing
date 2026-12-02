@@ -20,13 +20,14 @@ function faqFromLanding() {
   return items.map(([, q, a]) => ({ "@type": "Question", name: decode(q), acceptedAnswer: { "@type": "Answer", text: decode(a) } }));
 }
 
-const data = {
-  "@context": "https://schema.org",
-  "@graph": [
+// Graphe commun à l'accueil et à /entreprises : logiciel, éditeur, fondateur.
+// La FAQ n'est ajoutée que sur l'accueil, la seule page qui en affiche une.
+const graph = [
     {
       "@type": "SoftwareApplication",
       "@id": "https://www.hybana.com/#software",
       name: "Hybana",
+      alternateName: "Replikr",
       description: "Hybana transforme votre expertise en posts et en images pour attirer vos futurs clients. Partez de vos documents, vidéos ou notes vocales.",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
@@ -51,10 +52,10 @@ const data = {
       url: `${AELAB}/`,
       sameAs,
     },
-    { "@type": "FAQPage", "@id": "https://www.hybana.com/#faq", mainEntity: faqFromLanding() },
-  ],
-};
+];
 
-export default function SoftwareJsonLd() {
+export default function SoftwareJsonLd({ withFaq = true }: { withFaq?: boolean }) {
+  const faq = { "@type": "FAQPage", "@id": "https://www.hybana.com/#faq", mainEntity: faqFromLanding() };
+  const data = { "@context": "https://schema.org", "@graph": withFaq ? [...graph, faq] : graph };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\u003c") }} />;
 }
