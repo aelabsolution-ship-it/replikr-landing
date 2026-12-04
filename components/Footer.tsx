@@ -32,6 +32,9 @@ export default function Footer() {
             <a href="/confidentialite" className="rk-link-underline">
               Confidentialité
             </a>
+            <a href="/cgv" className="rk-link-underline">
+              Conditions générales
+            </a>
             <a href="mailto:ludovic.nedelec@aelabsolution.com" className="rk-link-underline">
               Contact
             </a>
