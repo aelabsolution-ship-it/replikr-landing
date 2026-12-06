@@ -12,7 +12,7 @@ export const dynamic = "force-static";
 // « Ce qu'il manque à votre IA pour vos réseaux sociaux ». Hors index et hors sitemap
 // tant que Ludovic n'a pas tranché ; la page d'accueil (/) ne change pas.
 const title = "Hybana : ce qu’il manque à votre IA pour vos réseaux sociaux";
-const description = "Votre IA écrit. Hybana publie, envoie vos ressources et vous montre quel post a vendu. Pour Claude et ChatGPT.";
+const description = "Votre IA écrit. Hybana publie, envoie vos ressources et vous montre quel post a vendu. Pour Claude, ChatGPT, Gemini et toute IA compatible MCP.";
 
 export const metadata: Metadata = {
   title, description,
