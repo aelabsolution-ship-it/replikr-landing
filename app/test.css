@@ -9,6 +9,7 @@
 
 /* Héros */
 .oi-page .v2-hero h1 em { display: block; }
+.oi-page .v2-hero__free { margin: .75rem 0 0; color: var(--sb-texte-3); font-size: .875rem; }
 .oi-page .v2-hero__note { max-width: 46ch; margin: 1rem 0 0; color: var(--sb-texte-3); font-size: .9375rem; line-height: 1.55; }
 .oi-page .v2-chat { overflow: hidden; border: 1px solid var(--sb-filet-fort); border-radius: 20px; background: var(--sb-carte); box-shadow: 0 30px 110px -30px rgba(139, 142, 240, .38), 0 30px 70px -40px rgba(0, 0, 0, .9); text-align: left; }
 .oi-page .v2-chat__bar { display: flex; align-items: center; gap: .4rem; padding: .8rem 1rem; border-bottom: 1px solid var(--sb-filet); }
@@ -115,6 +116,7 @@
   .oi-page .v2-res__layout, .oi-page .v2-stats__layout { grid-template-columns: minmax(0, 1fr); }
   .oi-page .v2-limits__list { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
   .oi-page .v2-hero__note { margin-inline: auto; }
+  .oi-page .v2-hero__free { text-align: center; }
   .oi-page .v2-hero .v2-kicker { text-align: center; }
 }
 
