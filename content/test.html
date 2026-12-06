@@ -3,6 +3,7 @@
     <header class="header" id="header">
   <nav class="nav container" aria-label="Navigation principale">
     <a href="/" class="nav__logo replikr-brand" aria-label="Hybana, accueil"><img src="/logo.png" alt="" width="34" height="34"><span class="hb-wordmark">HYBANA</span></a>
+    <ul class="v2-nav__links"><li><a href="#comment">Fonctionnement</a></li><li><a href="#ressources">Ressources</a></li><li><a href="#stats">Stats</a></li><li><a href="#faq">FAQ</a></li></ul>
     <div class="nav__actions"><a href="https://app.hybana.com" class="nav__login">Se connecter</a><a href="https://app.hybana.com" class="btn btn--primary btn--sm nav__cta">Commencer</a></div>
   </nav>
 </header>
@@ -16,7 +17,7 @@
             <div class="hero__grid" aria-hidden="true"></div>
             <div class="oi-wide">
                 <div class="oi-hero__intro">
-                    <p class="v2-kicker">Pour Claude et ChatGPT</p>
+                    <p class="v2-kicker v2-badge"><span class="v2-badge__dot" aria-hidden="true"></span>Pour Claude et ChatGPT</p>
                     <h1>Ce qu’il manque à votre IA <em>pour vos réseaux sociaux.</em></h1>
                     <p class="oi-hero__lead"><strong>Votre IA écrit. Hybana publie, envoie vos ressources et vous montre quel post a vendu.</strong></p>
                     <p class="v2-hero__note">Hybana se branche à votre IA par le MCP (le connecteur qui relie votre IA à Hybana). Pas d’assistant de plus à apprendre.</p>
@@ -92,7 +93,7 @@
                     <div class="oi-track__rail" aria-hidden="true"><div class="oi-track__fill"></div></div>
 
                     <div class="oi-track__row">
-                        <div class="oi-track__label">
+                        <div class="oi-track__label" data-v2>
                             <span class="oi-track__dot"></span>
                             <p class="oi-track__step">01 · Branchez</p>
                         </div>
@@ -117,7 +118,7 @@
                     </div>
 
                     <div class="oi-track__row">
-                        <div class="oi-track__label">
+                        <div class="oi-track__label" data-v2>
                             <span class="oi-track__dot"></span>
                             <p class="oi-track__step">02 · Relisez</p>
                         </div>
@@ -142,7 +143,7 @@
                     </div>
 
                     <div class="oi-track__row">
-                        <div class="oi-track__label">
+                        <div class="oi-track__label" data-v2>
                             <span class="oi-track__dot"></span>
                             <p class="oi-track__step">03 · Publiez</p>
                         </div>
@@ -224,6 +225,7 @@
                     </ul>
                     <p class="v2-stats__soon" data-v2><i class="v2-soon">Bientôt</i> Les stats d’Instagram, Facebook, Threads, TikTok et LinkedIn sont en revue chez les plateformes. Elles arrivent dès leur accord.</p>
                 </div>
+                <div class="v2-panel">
                 <div class="v2-funnel" data-v2-story role="img" aria-label="Illustration&nbsp;: l’entonnoir d’un post, des vues jusqu’aux ventes.">
                     <p class="v2-mock__title"><img src="/logo.png" alt="" width="22" height="22">Entonnoir du post</p>
                     <div class="v2-funnel__bar" style="--w:100%"><span>Vues</span></div>
@@ -231,6 +233,7 @@
                     <div class="v2-funnel__bar" style="--w:58%"><span>Inscriptions</span></div>
                     <div class="v2-funnel__bar" style="--w:46%"><span>Ressources envoyées</span></div>
                     <div class="v2-funnel__bar v2-funnel__bar--sale" style="--w:30%"><span>Ventes</span></div>
+                </div>
                 </div>
             </div>
         </section>
@@ -271,12 +274,15 @@
             </div>
         </section>
 
-        <section class="section oi-final" id="demarrer">
-            <div class="container">
-                <h2 data-v2>Votre IA écrit déjà.<br><em>Donnez-lui le reste.</em></h2>
-                <p data-v2>Branchez Hybana à Claude ou à ChatGPT.</p>
+        <section class="section oi-final v2-final-sec" id="demarrer">
+            <div class="oi-wide">
+                <div class="v2-final" data-v2>
+                    <h2>Votre IA écrit déjà.<br><em>Donnez-lui le reste.</em></h2>
+                    <p>Branchez Hybana à Claude ou à ChatGPT.</p>
+                    <a href="https://app.hybana.com" class="btn btn--primary btn--lg">Commencer gratuitement <span aria-hidden="true">→</span></a>
+                    <p class="v2-final__free">Gratuit pour votre marque, vos pages et vos liens. Sans carte bancaire.</p>
+                </div>
             </div>
-            <a href="https://app.hybana.com" class="mega-cta" data-v2><span>Commencer <span class="mega-cta__arrow" aria-hidden="true">→</span></span><img src="/logo-512.png" alt="" width="512" height="512" aria-hidden="true"></a>
         </section>
 
     </main>

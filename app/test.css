@@ -138,6 +138,120 @@
   .oi-page .v2-bubble { max-width: 94%; }
 }
 
+/* ═══════════ Mise en page inspirée des concurrents (Buffer, Publer, Supergrow, Taplio, Postiv, Metricool) ═══════════
+   Ce qu'on reprend : la mise en page et l'expérience, jamais le texte ni la marque.
+   - Héros centré, badge au-dessus du titre, un seul bouton, le produit en grand dessous sur un fond teinté.
+   - Navigation par ancres au centre, boutons en pilule.
+   - Fonctionnalités en rangées alternées, chaque maquette posée sur un panneau teinté.
+   - Une section clé en carte de contraste, la rangée des réseaux en bandeau, une carte d'appel finale. */
+
+/* En-tête */
+.oi-page .v2-nav__links { display: none; }
+@media (min-width: 1001px) {
+  .oi-page .v2-nav__links { display: flex; gap: .15rem; margin: 0 auto; padding: 0; list-style: none; }
+  .oi-page .v2-nav__links a { display: block; padding: .5rem .95rem; border-radius: 999px; color: var(--sb-texte-2); font-family: var(--font-ui); font-size: .9375rem; font-weight: 500; text-decoration: none; transition: color .2s ease, background-color .2s ease; }
+  .oi-page .v2-nav__links a:hover { color: var(--sb-texte); background: rgba(255, 255, 255, .06); }
+}
+.v2-page .oi-page .btn, .v2-page .oi-page .nav__cta { border-radius: 999px; }
+
+/* Badge (repère au-dessus des titres) */
+.oi-page .v2-main .v2-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .38rem .9rem; border: 1px solid rgba(169, 171, 232, .3); border-radius: 999px; background: rgba(169, 171, 232, .08); font-size: .75rem; letter-spacing: .1em; }
+.oi-page .v2-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sb-accent); box-shadow: 0 0 0 4px rgba(169, 171, 232, .18); }
+
+/* Héros centré, produit en grand */
+.oi-page .oi-hero.v2-hero { padding: calc(62px + 3.75rem) 0 0; overflow: hidden; }
+.oi-page .oi-hero.v2-hero > .oi-wide { display: flex; flex-direction: column; align-items: center; gap: clamp(2.5rem, 5vw, 4rem); text-align: center; }
+.oi-page .oi-hero.v2-hero .oi-hero__intro { display: flex; flex-direction: column; align-items: center; max-width: 960px; margin: 0 auto; }
+.oi-page .oi-hero.v2-hero .v2-badge { margin: 0 0 1.6rem; }
+/* Deux lignes fixes (le titre, puis « pour vos réseaux sociaux ») : la ligne ne se recoupe pas quand la police arrive, rien ne saute. */
+.oi-page .oi-hero.v2-hero h1 { max-width: none; margin: 0; font-size: clamp(2.6rem, 4.7vw, 4.25rem); line-height: 1.03; letter-spacing: -.045em; }
+.oi-page .oi-hero.v2-hero .oi-hero__lead { max-width: 52ch; margin: 1.35rem auto 0; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.55; }
+.oi-page .oi-hero.v2-hero .v2-hero__note { max-width: 58ch; margin: .9rem auto 0; }
+.oi-page .oi-hero.v2-hero .oi-hero__actions { justify-content: center; margin-top: 1.75rem; }
+.oi-page .oi-hero.v2-hero .v2-hero__free { text-align: center; }
+.oi-page .oi-hero.v2-hero .oi-hero__stage { display: block; width: 100%; max-width: 1180px; margin: 0 auto; padding: clamp(1.5rem, 4.5vw, 4rem) clamp(1rem, 8vw, 8rem) 0; border: 1px solid rgba(169, 171, 232, .2); border-bottom: 0; border-radius: 32px 32px 0 0;
+  background: radial-gradient(70% 85% at 50% 0%, rgba(169, 171, 232, .24), transparent 70%), linear-gradient(180deg, rgba(169, 171, 232, .08), rgba(169, 171, 232, 0) 90%); }
+.oi-page .oi-hero.v2-hero .oi-hero__frame { flex: none; width: 100%; max-width: 820px; margin: 0 auto; }
+.oi-page .v2-hero .v2-chat { border-bottom: 0; border-radius: 20px 20px 0 0; box-shadow: 0 -20px 90px -30px rgba(139, 142, 240, .45); }
+.oi-page .v2-hero .v2-chat__body { padding: 1.5rem 1.75rem 2rem; }
+
+/* Rythme des sections : plus d'air, titres plus francs, pas de filet entre chaque bloc */
+.oi-page .v2-gap, .oi-page .v2-res, .oi-page .v2-stats, .oi-page .v2-limits { padding: clamp(4.5rem, 9vw, 8rem) 0; border-top: 0; }
+.oi-page .v2-gap h2, .oi-page .v2-path h2, .oi-page .v2-res h2, .oi-page .v2-limits h2, .oi-page .v2-for h2, .oi-page #faq .section__header h2 { font-size: clamp(2.1rem, 4.4vw, 3.75rem); line-height: 1.05; letter-spacing: -.045em; }
+.oi-page .v2-stats h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.045em; }
+.oi-page .v2-path h2, .oi-page .v2-res h2 { margin-top: 1.1rem; }
+.oi-page .v2-stats h2 { margin-top: 1.1rem; }
+.oi-page .v2-gap__list li, .oi-page .v2-limits__list li { padding: 1.75rem; border-radius: 22px; }
+.oi-page .v2-gap__num { align-self: flex-start; padding: .2rem .6rem; border-radius: 999px; background: rgba(169, 171, 232, .12); }
+
+/* Le suivi de A à Z : carte de contraste */
+.oi-page .v2-path { padding: clamp(1rem, 3vw, 2rem) 0; border-top: 0; background: none; }
+.oi-page .v2-path > .oi-wide { width: calc(100% - 2 * var(--page-gutter)); max-width: calc(var(--landing-width) - 2 * var(--page-gutter)); padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4.5rem);
+  border: 1px solid rgba(169, 171, 232, .22); border-radius: 32px; background: radial-gradient(70% 60% at 50% 0%, rgba(169, 171, 232, .17), transparent 70%), var(--sb-fond-2); }
+.oi-page .v2-path .v2-limit { background: rgba(11, 11, 12, .45); }
+
+/* Les trois étapes : rangées alternées, maquette sur panneau teinté.
+   Le rail est le premier div de .oi-track : les rangées sont donc les div n° 2, 3 et 4. */
+.oi-page .v2-steps { padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(3rem, 6vw, 5rem); }
+.oi-page .v2-steps .oi-track { margin-top: 0; padding-left: 0; }
+.oi-page .v2-steps .oi-track__rail, .oi-page .v2-steps .oi-track__dot { display: none; }
+.oi-page .v2-steps .oi-track__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "label frame" "copy frame"; column-gap: clamp(2.5rem, 6vw, 6rem); row-gap: 1.1rem; align-items: center; padding: 0 0 clamp(4.5rem, 9vw, 8rem); }
+.oi-page .v2-steps .oi-track__row:last-of-type { padding-bottom: 0; }
+.oi-page .v2-steps .oi-track__row:nth-of-type(odd) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "frame label" "frame copy"; }
+.oi-page .v2-steps .oi-track__body { display: contents; }
+.oi-page .v2-steps .oi-track__label { grid-area: label; position: static; align-self: end; margin: 0 !important; }
+.oi-page .v2-steps .oi-track__label .oi-track__step { display: inline-flex; padding: .38rem .9rem; border: 1px solid rgba(169, 171, 232, .3); border-radius: 999px; background: rgba(169, 171, 232, .08); color: var(--sb-accent) !important;
+  font-family: var(--font-ui); font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+.oi-page .v2-steps .solo-step-copy { grid-area: copy; align-self: start; margin: 0; }
+.oi-page .v2-steps .solo-step-copy h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); line-height: 1.1; letter-spacing: -.035em; }
+.oi-page #comment.v2-steps .oi-track__body > .oi-frame { grid-area: frame; width: 100%; max-width: none; margin: 0 !important; overflow: visible; padding: clamp(1.25rem, 4vw, 3.25rem); border: 1px solid rgba(169, 171, 232, .18) !important; border-radius: 28px;
+  background: radial-gradient(90% 80% at 0% 0%, rgba(169, 171, 232, .22), transparent 65%), linear-gradient(160deg, #1a1925, #111115) !important; box-shadow: none !important; }
+.oi-page #comment.v2-steps .oi-track__row:nth-of-type(3) .oi-frame { background: radial-gradient(90% 80% at 100% 0%, rgba(240, 160, 120, .14), transparent 60%), radial-gradient(80% 80% at 0% 100%, rgba(169, 171, 232, .16), transparent 65%), linear-gradient(160deg, #1a1925, #111115) !important; }
+.oi-page #comment.v2-steps .oi-track__row:nth-of-type(4) .oi-frame { background: radial-gradient(90% 80% at 0% 0%, rgba(143, 214, 168, .12), transparent 60%), radial-gradient(80% 80% at 100% 100%, rgba(169, 171, 232, .18), transparent 65%), linear-gradient(160deg, #1a1925, #111115) !important; }
+.oi-page #comment .oi-frame .v2-mock { box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .9); }
+
+/* Réseaux : bandeau en carte */
+.oi-page .v2-steps .solo-networks { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2rem; margin-top: clamp(4rem, 8vw, 6.5rem); padding: 1.25rem 1.25rem 1.25rem 2rem; border: 1px solid var(--sb-filet-fort); border-radius: 24px; background: var(--sb-carte); }
+.oi-page #comment.v2-steps .solo-networks .oi-reseaux, .oi-page .v2-steps .solo-networks .oi-reseaux { justify-content: flex-start; gap: 1.6rem; max-width: none; margin: 0; }
+.oi-page .v2-steps .solo-networks .oi-reseaux svg { width: 26px; height: 26px; }
+.oi-page .v2-steps .solo-networks__cta { margin: 0; }
+
+/* Panneau teinté sous l'entonnoir */
+.oi-page .v2-panel { padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid rgba(169, 171, 232, .18); border-radius: 28px;
+  background: radial-gradient(90% 80% at 100% 0%, rgba(143, 214, 168, .1), transparent 60%), radial-gradient(90% 90% at 0% 100%, rgba(169, 171, 232, .2), transparent 65%), linear-gradient(160deg, #1a1925, #111115); }
+.oi-page .v2-panel .v2-funnel { box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .9); }
+
+/* Carte d'appel finale (remplace le grand bandeau) */
+.oi-page .oi-final.v2-final-sec { padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 7rem); border-top: 0; }
+.oi-page .v2-final { display: flex; flex-direction: column; align-items: center; padding: clamp(3rem, 8vw, 6.5rem) clamp(1.25rem, 5vw, 3rem); border: 1px solid rgba(169, 171, 232, .3); border-radius: 32px; text-align: center;
+  background: radial-gradient(80% 110% at 50% 0%, rgba(169, 171, 232, .32), rgba(169, 171, 232, .06) 62%, transparent), #131219; }
+.oi-page .oi-final .v2-final h2 { margin: 0; font-size: clamp(2.25rem, 5.2vw, 4.25rem); line-height: 1.04; letter-spacing: -.045em; }
+.oi-page .oi-final .v2-final > p { margin: 1.1rem auto 0; color: var(--sb-texte-2); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.oi-page .v2-final .btn { margin-top: 2.1rem; gap: 1rem; }
+.oi-page .oi-final .v2-final .v2-final__free { margin: .9rem auto 0; color: var(--sb-texte-3); font-size: .875rem; }
+
+@media (max-width: 1000px) {
+  .oi-page .v2-steps .oi-track__row, .oi-page .v2-steps .oi-track__row:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "copy" "frame"; row-gap: 1.25rem; }
+  .oi-page .v2-steps .oi-track__label { align-self: start; }
+}
+@media (max-width: 620px) {
+  .oi-page .oi-hero.v2-hero { padding-top: calc(62px + 2.75rem); }
+  .oi-page .oi-hero.v2-hero .oi-hero__intro > * { order: 0; }
+  .oi-page .oi-hero.v2-hero h1 { font-size: clamp(2.1rem, 9.4vw, 2.7rem); line-height: 1.06; }
+  .oi-page .oi-hero.v2-hero .v2-badge { margin-bottom: 1.2rem; }
+  .oi-page .oi-hero.v2-hero .oi-hero__actions { width: 100%; }
+  .oi-page .oi-hero.v2-hero .oi-hero__stage { width: calc(100% + 2 * var(--page-gutter) - 1rem); max-width: none; margin: 0 calc(-1 * var(--page-gutter) + .5rem); padding: 1.1rem .75rem 0; border-radius: 24px 24px 0 0; }
+  .oi-page .v2-hero .v2-chat__body { padding: 1.1rem 1rem 1.5rem; }
+  .oi-page .v2-path > .oi-wide { border-radius: 24px; }
+  .oi-page #comment.v2-steps .oi-track__body > .oi-frame { padding: .85rem; border-radius: 22px; }
+  .oi-page .v2-steps .solo-networks { flex-direction: column; align-items: stretch; padding: 1.25rem; text-align: center; }
+  .oi-page #comment.v2-steps .solo-networks .oi-reseaux, .oi-page .v2-steps .solo-networks .oi-reseaux { justify-content: center; gap: 1.1rem; }
+  .oi-page .v2-steps .solo-networks__cta { justify-content: center; }
+  .oi-page .v2-panel { padding: .85rem; border-radius: 22px; }
+  .oi-page .v2-final { border-radius: 24px; }
+  .oi-page .v2-final .btn { width: 100%; justify-content: center; }
+}
+
 /* ═══════════ Mouvement (page /test seulement) ═══════════
    Règles : uniquement transform et opacity, jamais de largeur ni de hauteur animée,
    aucun décalage de mise en page (les états de départ gardent la place des éléments).
