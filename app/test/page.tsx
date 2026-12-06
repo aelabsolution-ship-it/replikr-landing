@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import LandingEnhancements from "@/components/LandingEnhancements";
+import TestMotion from "./TestMotion";
+import { BOOT } from "./boot";
 import "../test.css";
 
 export const dynamic = "force-static";
@@ -26,11 +28,14 @@ if (!parts) throw new Error("Test page must contain one main element");
 
 export default function TestPage() {
   return <>
+    {/* Avant le premier affichage : états de départ des animations, sans clignotement. */}
+    <script dangerouslySetInnerHTML={{ __html: BOOT }} />
     <div dangerouslySetInnerHTML={{ __html: parts![1] }} />
-    <main>
+    <main className="v2-main">
       <div dangerouslySetInnerHTML={{ __html: parts![2] }} style={{ display: "contents" }} />
     </main>
     <div dangerouslySetInnerHTML={{ __html: parts![3] }} />
     <LandingEnhancements />
+    <TestMotion />
   </>;
 }
