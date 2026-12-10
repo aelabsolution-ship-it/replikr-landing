@@ -11,7 +11,8 @@ export default function LandingEnhancements() {
       const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
       if (!anchor) return;
       const target = new URL(anchor.href, window.location.href);
-      if (target.origin !== "https://app.hybana.com") return;
+      const appOrigin = new URL(process.env.NEXT_PUBLIC_HYBANA_APP_URL || "https://app.hybana.com").origin;
+      if (target.origin !== appOrigin) return;
       const source = new URLSearchParams(window.location.search);
       for (const key of ["via", "utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
         const value = source.get(key);
