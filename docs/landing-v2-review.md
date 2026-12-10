@@ -9,3 +9,8 @@ La VSL de l’ancien produit a été retirée de cet aperçu. Un emplacement att
 Validation : build Next.js, types et lint réussis. Revue navigateur à 390, 768, 1440 et 1920 pixels ; sélection des scènes et clavier. Les liens de l’aperçu ciblent la préproduction via NEXT_PUBLIC_HYBANA_APP_URL ; leur cible publique par défaut reste app.hybana.com.
 
 Cette branche reste une proposition en brouillon. Aucune publication en production.
+
+
+## Intégration de la première vidéo montée — 10 décembre
+L’aperçu local peut maintenant lire la V1 montée de 64,73 secondes. NEXT_PUBLIC_HYBANA_VSL_URL et NEXT_PUBLIC_HYBANA_VSL_POSTER configurent le MP4 et son affiche (HTTPS ou chemins locaux). Sans vidéo configurée, le bloc d’attente reste affiché. Les fichiers vidéo restent sur le disque des médias, hors du checkout Git. Une seule VSL dans le hero, contrôles natifs, pas de lecture automatique.
+Le montage V1 est à relire ; son intégration à l’aperçu ne vaut pas validation éditoriale ni publication en production.
