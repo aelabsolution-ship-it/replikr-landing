@@ -23,9 +23,9 @@ const monoFont = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600
 
 // Titre et description visent les indépendants et formateurs (décision de Ludovic du 2026-12-02,
 // « Plutot les indépendant pour Hybana ») ; le H1 de la page reste celui qu'il a choisi.
-const title = "Hybana : vos supports et vidéos en posts LinkedIn";
-const promesse = "Vos futurs clients sont sur les réseaux. Vous, vous n’avez pas le temps d’y être.";
-const description = "Formateurs, coachs, consultants : Hybana transforme vos supports, vidéos et notes vocales en posts LinkedIn et Instagram qui gardent votre style.";
+const title = "Hybana — Crée avec ton IA. Finalise et publie.";
+const promesse = "Crée ton contenu avec ton IA. Finalise et publie avec Hybana.";
+const description = "Crée ton contenu avec ton IA habituelle. Retrouve-le dans Hybana pour finaliser l’édition, relire et publier sur tes réseaux.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hybana.com"), title, description,

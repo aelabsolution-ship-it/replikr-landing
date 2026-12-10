@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import LandingEnhancements from "@/components/LandingEnhancements";
-import AvisSection from "@/components/AvisSection";
 import HeroVsl from "@/components/HeroVsl";
 import SoftwareJsonLd from "@/components/SoftwareJsonLd";
 import InterfaceShowcase from "@/components/InterfaceShowcase";
@@ -28,7 +27,6 @@ export default function HomePage() {
     <div dangerouslySetInnerHTML={{ __html: parts![1] }} />
     <main>
       {renderContent(beforeAvis)}
-      <AvisSection />
       {renderContent(afterAvis)}
     </main>
     <div dangerouslySetInnerHTML={{ __html: parts![3] }} />
