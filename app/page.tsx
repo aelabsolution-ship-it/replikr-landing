@@ -4,7 +4,7 @@ import LandingEnhancements from "@/components/LandingEnhancements";
 import AvisSection from "@/components/AvisSection";
 import HeroVsl from "@/components/HeroVsl";
 import SoftwareJsonLd from "@/components/SoftwareJsonLd";
-import InterfaceShowcase from "@/components/InterfaceShowcase";
+import InterfaceShowcase, { WorkflowOverview } from "@/components/InterfaceShowcase";
 
 export const dynamic = "force-static";
 export const metadata = { title: { absolute: "Hybana" } };
@@ -29,7 +29,7 @@ const [beforeAvis, afterAvis] = parts[2].split("<!-- avis-section -->");
 if (afterAvis === undefined) throw new Error("Missing avis section marker");
 function renderContent(html: string) {
   return html.split("<!--hybana-interface-motion-->").map((part, index) => <div key={index}>
-    {index > 0 && <InterfaceShowcase/>}<div dangerouslySetInnerHTML={{ __html: part }}/>
+    {index > 0 && <><WorkflowOverview /><InterfaceShowcase /></>}<div dangerouslySetInnerHTML={{ __html: part }}/>
   </div>);
 }
 

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUp, Check, Image as ImageIcon, Paperclip } from "lucide-react";
 
 const createRequest = "Fais-moi une infographie sur les cinq nouveautés de Nano Banana 3, le modèle d’images de Google.";
-const shareRequest = "Partage-moi ça sur LinkedIn avec Hybana.";
+const shareRequest = "Partage-moi ça sur LinkedIn, Instagram et Facebook avec Hybana.";
 const mark = "/demo/proof/claude.svg";
 
 function TypedRequest({ text, playing }: { text: string; playing: boolean }) {
@@ -20,7 +20,7 @@ function TypedRequest({ text, playing }: { text: string; playing: boolean }) {
 export default function ClaudeConversation({ beat, playing, infographic }: { beat: number; playing: boolean; infographic: string }) {
   const composing = beat === 0 || beat === 2;
   return <div className="claude-demo" data-phase={beat}>
-    <p className="sr-only">Démonstration. Dans Claude, l’utilisateur demande une infographie sur Nano Banana 3. Claude affiche le visuel, puis l’utilisateur demande son partage sur LinkedIn via Hybana. Une confirmation de publication apparaît.</p>
+    <p className="sr-only">Démonstration. Dans Claude, l’utilisateur demande une infographie sur Nano Banana 3. Claude affiche le visuel, puis l’utilisateur demande son partage sur LinkedIn, Instagram et Facebook via Hybana. Hybana confirme la publication sur les trois réseaux.</p>
     <div aria-hidden="true">
       <div className="conversation-bar"><img src={mark} width="22" height="22" alt="" /><b>Claude</b><span>Démo</span></div>
       <div className="conversation-stage">
@@ -46,8 +46,12 @@ export default function ClaudeConversation({ beat, playing, infographic }: { bea
           <p className="conversation-bubble conversation-share">{shareRequest}</p>
           <div className="conversation-published">
             <img src="/logo.png" width="24" height="24" alt="" />
-            <span><b>Hybana</b><strong>Publié sur LinkedIn</strong></span>
-            <img className="conversation-network" src="/demo/hero/networks/linkedin.png" width="24" height="24" alt="" />
+            <span><b>Hybana</b><strong>Publié sur 3 réseaux</strong></span>
+            <div className="conversation-networks">
+              {["linkedin", "instagram", "facebook"].map(network =>
+                <img key={network} src={`/demo/hero/networks/${network}.png`} width="22" height="22" alt="" />
+              )}
+            </div>
             <Check />
           </div>
         </div> : <div className="conversation-composer">

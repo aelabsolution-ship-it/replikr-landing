@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import ClaudeConversation from "./ClaudeConversation";
-import { ArrowUpRight, CalendarDays, Check, Image as ImageIcon, Link2, Scissors } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, CalendarDays, Check, CheckCheck, CircleCheck, FileImage, Image as ImageIcon, Link2, MessageSquareText, Scissors, Send } from "lucide-react";
 
 const steps = [
-  { id: "creer", label: "Crée", title: "Pars de la conversation que tu as déjà.", benefit: "Ton IA connaît déjà ton ton et tes exemples. Demande-lui de créer ton infographie. Quand le visuel te plaît, un message suffit pour le publier sur ton compte LinkedIn connecté à Hybana.", view: "Brouillons" },
+  { id: "creer", label: "Crée", title: "Pars de la conversation que tu as déjà.", benefit: "Ton IA connaît les exemples, le ton et le brief que tu lui as donnés. Demande-lui de déposer le texte et son visuel dans Hybana. Tu retrouves le brouillon prêt à relire.", view: "Brouillons" },
   { id: "editer", label: "Édite", title: "Coupe la vidéo. Ajuste sa miniature.", benefit: "Dans le Studio, compare deux versions, commente un passage précis et retire une longueur. Pour la miniature, déplace un titre ou ajoute une image en calque. Tu choisis ce que ton audience verra avant même de lancer la vidéo.", view: "Studio" },
   { id: "publier", label: "Publie", title: "Programme ta semaine sur tes réseaux.", benefit: "Relis le texte et le visuel ensemble, choisis le compte et programme son créneau. Le calendrier te montre ce qui part, où et quand. Tu peux préparer toute ta semaine en une seule fois.", view: "Publications" },
   { id: "suivre", label: "Suis", title: "Quel post t’a apporté des prospects ?", benefit: "Les stats te disent où ton contenu est vu. Un lien suivi vers ta ressource te montre ensuite les clics et les inscriptions attribués à chaque publication. Tu sais quel sujet mérite une suite.", view: "Données" },
@@ -24,8 +24,20 @@ function Network({name}: {name: string}) {
   return <img className="story-network" src={`/demo/hero/networks/${name}.png`} width="19" height="19" alt=""/>;
 }
 
-function Prepare({beat, playing}: DemoProps) {
-  return <ClaudeConversation beat={beat} playing={playing} infographic="/demo/proof/nano-banana-3.webp" />;
+function Prepare({beat}: DemoProps) {
+  return <div className="story-compose">
+    <div className="story-chat"><h4><MessageSquareText/> Dans ton IA</h4>
+      <p className="story-request">Reprends le ton de mon dernier post. Explique les cinq nouveautés de Nano Banana 3 et joins mon infographie.</p>
+      <div className="story-file"><FileImage/><span>Nano Banana 3.png</span></div>
+      <div className="story-route" aria-hidden="true"><Send/><i/><ArrowDownToLine/></div>
+      <div className="story-receipt"><CheckCheck/> Brouillon reçu</div>
+    </div>
+    <div className="story-desk"><div className="story-draft">
+      <div className="story-draft-head"><Network name="linkedin"/><small>Brouillon LinkedIn</small></div>
+      <img className="story-paper" src={infographic} alt="Infographie Nano Banana 3 et ses cinq nouveautés" width="800" height="1000" loading="lazy"/>
+      <div className="story-draft-title"><strong>Nano Banana 3 : ce qui change</strong></div>
+    </div><span className="story-delivered" data-visible={beat >= 3}><CircleCheck/> Prêt à relire</span></div>
+  </div>;
 }
 
 const covers = [
@@ -169,21 +181,29 @@ function Metric({value,animate}: {value:number;animate:boolean}) {
   },[value,animate]);
   return <strong aria-label={number(value)}><span aria-hidden="true">{number(display)}</span></strong>;
 }
+const weeklyCurve = "M2 80 C58 80 90 65 134 61 S219 48 266 42 S350 20 398 7";
+
 function Data({beat,playing}: DemoProps) {
   return <div className="story-report"><header><h4>Du post au prospect</h4><small>Novembre · Données illustratives</small></header>
     <div className="story-kpis">{[["Vues",totals.views],["Clics suivis",totals.clicks],["Inscriptions",totals.leads]].map(([label,n],i)=><div key={label} data-focused={Math.min(beat,2)===i}><small>{label}</small><Metric value={Number(n)} animate={playing && beat===i}/></div>)}</div>
     <div className="story-chart"><div className="story-plot" role="img" aria-label={"Vues par semaine : "+weeks.map(number).join(", ")}>
-      <svg viewBox="0 0 400 98" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="story-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#b6a4ff" stopOpacity=".4"/><stop offset="1" stopColor="#b6a4ff" stopOpacity=".02"/></linearGradient></defs>
-        <path className="story-area" fill="url(#story-fill)" d="M2 80 C58 80 90 65 134 61 S219 48 266 42 S350 20 398 7 V98 H2Z"/>
-        <path className="story-line" pathLength="1" d="M2 80 C58 80 90 65 134 61 S219 48 266 42 S350 20 398 7"/>
-      </svg></div><div className="story-axis">{weeks.map((n,i)=><span key={n}>Sem. {i+1}<b>{number(n)}</b></span>)}</div></div>
+      <svg viewBox="0 0 400 98" preserveAspectRatio="none" aria-hidden="true">
+        <path className="story-line story-line-guide" d={weeklyCurve} />
+      </svg>
+      <div className="story-plot-reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 98" preserveAspectRatio="none">
+          <defs><linearGradient id="story-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#b6a4ff" stopOpacity=".4"/><stop offset="1" stopColor="#b6a4ff" stopOpacity=".02"/></linearGradient></defs>
+          <path fill="url(#story-fill)" d={weeklyCurve + " V98 H2 Z"} />
+          <path className="story-line" d={weeklyCurve} />
+        </svg>
+      </div></div><div className="story-axis">{weeks.map((n,i)=><span key={n}>Sem. {i+1}<b>{number(n)}</b></span>)}</div></div>
     <div className="story-attribution"><Link2/>Guide Nano Banana<ArrowUpRight/></div>
     <table><thead><tr><th>Réseau</th><th>Vues</th><th>Clics</th><th>Inscrits</th></tr></thead><tbody>{results.map(r=><tr key={r.net}><th><Network name={r.net.toLowerCase()}/>{r.net}</th><td>{number(r.views)}</td><td>{number(r.clicks)}</td><td>{r.leads}</td></tr>)}</tbody></table>
   </div>;
 }
 
 const demos=[Prepare,Studio,Publish,Data];
-function Scene({index}: {index:number}) {
+function Scene({index}: {index:number | "conversation"}) {
   const frame=useRef<HTMLDivElement>(null);
   const [visible,setVisible]=useState(false);
   const [reduced,setReduced]=useState(false);
@@ -205,7 +225,7 @@ function Scene({index}: {index:number}) {
     return ()=>{observer.disconnect();preference.removeEventListener("change",sync);document.removeEventListener("visibilitychange",syncVisible);};
   },[]);
   const playing=visible && !manualMode && !reduced;
-  const duration = index === 0 ? [4500, 3400, 2800, 4200][beat] : index === 1 ? [3000, 3500, 2800, 2800][beat] : durations[beat];
+  const duration = index === "conversation" ? [4500, 3400, 3600, 4600][beat] : index === 1 ? [3000, 3500, 2800, 2800][beat] : durations[beat];
   useEffect(()=>{
     if(!playing) return;
     const timer=window.setTimeout(()=>setTick(t=>t+1),duration);
@@ -216,11 +236,30 @@ function Scene({index}: {index:number}) {
     const timer=window.setTimeout(()=>{setManualMode(false);setTick(0);},8000);
     return ()=>window.clearTimeout(timer);
   },[interactions,manualMode,visible,reduced]);
+  if (index === "conversation") {
+    return <div ref={frame} className="story-window" data-running={playing}>
+      <ClaudeConversation beat={reduced ? 3 : beat} playing={playing} infographic="/demo/proof/nano-banana-3.webp" />
+    </div>;
+  }
   const Demo=demos[index];
   return <div ref={frame} className="story-window" data-beat={reduced?3:beat} data-running={playing}>
-    {index !== 0 && <div className="story-brand"><img src="/logo.png" width="21" height="21" alt=""/>HYBANA<span>{steps[index].view}</span></div>}
+    <div className="story-brand"><img src="/logo.png" width="21" height="21" alt=""/>HYBANA<span>{steps[index].view}</span></div>
     <Demo beat={reduced?3:beat} lap={Math.floor(tick/4)} playing={playing} manualMode={manualMode} manual={()=>{setManualMode(true);setInteractions(n=>n+1);}}/>
   </div>;
+}
+
+export function WorkflowOverview() {
+  return <section id="du-concret" className="landing-workflow" aria-labelledby="workflow-title">
+    <div className="oi-wide landing-workflow__grid">
+      <div className="landing-workflow__copy">
+        <h2 id="workflow-title">Ce que ça fait</h2>
+        <p className="workflow-headline">Tu crées avec ton IA.<br />Tu finalises et publies avec Hybana.</p>
+        <p>Sur ton IA, prépare ton contenu avec les exemples et le ton que tu utilises déjà. Ici, une infographie prend forme dans la conversation. Quand elle te plaît, indique à ton IA sur quels réseaux la partager.</p>
+        <p>Hybana publie sur tes comptes connectés. Tu peux aussi retoucher ton visuel dans le Studio, choisir un créneau et suivre les clics et les inscriptions que ton post apporte.</p>
+      </div>
+      <Scene index="conversation" />
+    </div>
+  </section>;
 }
 
 export default function InterfaceShowcase() {

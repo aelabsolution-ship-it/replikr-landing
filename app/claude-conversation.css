@@ -29,7 +29,8 @@
 .conversation-published span { display:grid; gap:3px; }
 .conversation-published b { font-size:11px; color:#c8c0db; }
 .conversation-published strong { font-size:15px; color:#daf0dc; }
-.conversation-network { margin-left:auto; border-radius:3px; }
+.conversation-networks { display:flex; flex:none; gap:4px; margin-left:auto; }
+.conversation-networks img { width:20px; height:20px; border-radius:3px; }
 .conversation-published svg { color:#abd9b5; }
 @container (max-width:380px) {
   .conversation-stage { height:330px; padding:12px; }
