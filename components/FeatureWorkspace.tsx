@@ -1,15 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowRight, BookOpen, Check, ChevronRight, Clapperboard, Handshake, Link2, NotebookPen, Plus, Search, Users, X } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { ArrowDownToLine, ArrowRight, Check, ChevronRight, Clapperboard, Link2, Plus, Search, X } from "lucide-react";
 
-const areas = [
-  { id: "ideas", label: "Bloc-notes vidéo", icon: NotebookPen },
-  { id: "resources", label: "Ressources", icon: BookOpen },
-  { id: "contacts", label: "Contacts", icon: Users },
-  { id: "sponsors", label: "Sponsors", icon: Handshake },
-] as const;
-type Area = typeof areas[number]["id"];
+const compactQuery = "(max-width: 700px)";
+
+function FeatureBlock({id, title, preview, children}:{
+  id:string; title:string; preview:ReactNode; children:ReactNode;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const node=panel.current!;
+    const size=window.matchMedia(compactQuery);
+    function adapt() {
+      if (size.matches) node.setAttribute("popover","auto");
+      else {
+        if (node.matches(":popover-open")) node.hidePopover();
+        node.removeAttribute("popover");
+      }
+    }
+    adapt();
+    size.addEventListener("change",adapt);
+    return ()=>size.removeEventListener("change",adapt);
+  },[]);
+  return <article className="fw-block" aria-label={title}>
+    <button className="fw-tile" aria-label={"Ouvrir "+title} aria-controls={id} onClick={()=>panel.current?.showPopover()}>
+      <span className="fw-tile-title">{title}<ChevronRight/></span>
+      <span className="fw-tile-art" aria-hidden="true">{preview}</span>
+    </button>
+    <div className="fw-panel" ref={panel} id={id} role="region" aria-label={title} tabIndex={-1}>
+      <button className="fw-panel-close" aria-label={"Fermer "+title} onClick={()=>panel.current?.hidePopover()}><X/></button>
+      {children}
+    </div>
+  </article>;
+}
 const guides = [
   { id: "10tipsclaude", title: "10 fonctions cachées de Claude" },
   { id: "proteger-ses-donnees-ia", title: "Protéger ses données en utilisant l’IA" },
@@ -38,7 +62,7 @@ function Ideas() {
     const id = Math.max(...ideas.map(i=>i.id)) + 1;
     setIdeas([...ideas,{ id, title:"Nouvelle idée", note:"", related:[] }]); search(""); select(id);
   }
-  return <><header className="fw-heading"><div><h3>Carnet de tournage</h3></div><button onClick={add} className="fw-primary"><Plus/> Nouvelle idée</button></header>
+  return <FeatureBlock id="fw-notes" title="Carnet de tournage" preview={<span className="fw-mini-note"><b>{idea.title}</b><span>{idea.note}</span></span>}><header className="fw-heading"><div><h3>Carnet de tournage</h3></div><button onClick={add} className="fw-primary"><Plus/> Nouvelle idée</button></header>
     <div className="fw-split fw-notebook"><div className="fw-master"><label className="fw-search"><Search/><input aria-label="Rechercher une idée" value={query} onChange={e=>search(e.target.value)} placeholder="Rechercher une idée"/></label>
       <div className="fw-rows">{filtered.map(i=><button key={i.id} aria-pressed={i.id===active} onClick={()=>select(i.id)}><span><b>{i.title}</b><small>{i.related.length ? i.related.length + (i.related.length === 1 ? " idée liée" : " idées liées") : "Brouillon"}</small></span><ChevronRight/></button>)}
       {!filtered.length && <p>Aucune idée trouvée.</p>}</div></div>
@@ -47,7 +71,7 @@ function Ideas() {
         const other=i.id===active?id:active;
         return i.related.includes(other)?i:{...i,related:[...i.related,other]};
       }))} save={(title,note)=>setIdeas(ideas.map(i=>i.id===active ? {...i,title,note} : i))}/>
-    </div></>;
+    </div></FeatureBlock>;
 }
 function IdeaEditor({idea,ideas,select,link,save}:{idea:Idea;ideas:Idea[];select:(id:number)=>void;link:(id:number)=>void;save:(title:string,note:string)=>void}) {
   const [title, setTitle]=useState(idea.title), [note,setNote]=useState(idea.note);
@@ -69,7 +93,7 @@ function Resources({openContacts}:{openContacts:(id:string)=>void}) {
   const dialog=useRef<HTMLDialogElement>(null);
   const [picked,setPicked]=useState(0);
   const chosen=guides[picked];
-  return <>
+  return <FeatureBlock id="fw-resources" title="Mes ressources" preview={<span className="fw-mini-books">{guides.map(g=><img key={g.id} src={"/demo/resources/"+g.id+".webp"} alt="" loading="lazy"/>)}</span>}>
     <header className="fw-heading"><h3>Mes ressources</h3></header>
     <div className="fw-guides">{guides.map((guide,index) =>
       <button key={guide.id} className="fw-cover" aria-label={"Ouvrir "+guide.title} onClick={()=>{
@@ -84,7 +108,7 @@ function Resources({openContacts}:{openContacts:(id:string)=>void}) {
         <img src={"/demo/resources/"+chosen.id+".webp"} alt={chosen.title} width="660" height="865"/>
         <button className="fw-resource-contacts" onClick={()=>{dialog.current?.close();openContacts(chosen.id);}}>Voir les contacts <ArrowRight/></button>
       </div>
-    </dialog></>;
+    </dialog></FeatureBlock>;
 }
 const csvFields=["email","prenom","date","page","post_origine","reseau","consentement","texte_consentement","ressource_envoyee"];
 function csvCell(value:string) {
@@ -93,6 +117,7 @@ function csvCell(value:string) {
 function Contacts({filter,change}:{filter:string;change:(s:string)=>void}) {
   const rows=contacts.filter(c=>!filter || guides[c[2]].id===filter);
   const [exported,setExported]=useState("");
+  useEffect(()=>setExported(""),[filter]);
   const lines=[csvFields,...rows.map(([name,email,g,net,post,date])=>
     [email,name,date,guides[g].title,post,net,"oui","Recevoir le guide demandé","oui"]
   )].map(row=>row.map(csvCell).join(";"));
@@ -104,14 +129,14 @@ function Contacts({filter,change}:{filter:string;change:(s:string)=>void}) {
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
     setExported(rows.length+" contacts exportés");
   }
-  return <>
+  return <FeatureBlock id="fw-contacts" title="Export des contacts" preview={<span className="fw-mini-file"><b>contacts.csv</b><code>{lines.map(line=>line.split(";").slice(0,2).join(";")).join("\n")}</code></span>}>
     <header className="fw-heading"><h3>Export des contacts</h3><button className="fw-primary" onClick={download}><ArrowDownToLine/> Exporter en CSV</button></header>
     <div className="fw-file">
       <div className="fw-filter"><b>{fileName}</b><label>Ressource<select value={filter} onChange={e=>{change(e.target.value);setExported("");}}><option value="">Toutes les ressources</option>{guides.map(g=><option key={g.id} value={g.id}>{g.title}</option>)}</select></label></div>
       <div className="fw-csv-preview" tabIndex={0} role="region" aria-label="Contenu du fichier CSV"><pre>{lines.map((line,i)=><span key={i} data-line={i+1}>{line}{"\n"}</span>)}</pre></div>
       <footer>{rows.length} contacts <span>UTF-8 · Séparateur point-virgule</span></footer>
     </div>
-    <small className="fw-status" role="status">{exported}</small></>;
+    <small className="fw-status" role="status">{exported}</small></FeatureBlock>;
 }
 const stages=["Premier contact","En discussion","Signé","Livré","Payé","Perdu"];
 const initialDeals=[
@@ -125,22 +150,39 @@ function Sponsors() {
   const [deals,setDeals]=useState(initialDeals),[active,select]=useState(0);
   const d=deals[active];
   function update(patch:Partial<typeof d>){setDeals(deals.map((v,i)=>i===active?{...v,...patch}:v));}
-  return <><header className="fw-heading"><div><h3>Partenariats</h3><small>Exemples de contrats</small></div><div className="fw-paid"><small>Encaissé en 2026</small><b>{euros(deals.reduce((sum,v)=>sum+(v.stage==="Payé"?v.amount:0),0))}</b></div></header>
+  return <FeatureBlock id="fw-sponsors" title="Partenariats" preview={<span className="fw-mini-deals">{deals.map(v=><span key={v.name}><img src={"/demo/partners/"+v.logo+".png"} alt=""/><b>{v.name}</b><em>{euros(v.amount)}</em></span>)}</span>}><header className="fw-heading"><div><h3>Partenariats</h3><small>Exemples de contrats</small></div><div className="fw-paid"><small>Encaissé en 2026</small><b>{euros(deals.reduce((sum,v)=>sum+(v.stage==="Payé"?v.amount:0),0))}</b></div></header>
     <div className="fw-split"><div className="fw-rows fw-deals">{deals.map((v,i)=><button key={v.name} aria-pressed={active===i} onClick={()=>select(i)}><img className="fw-brand" alt="" src={"/demo/partners/"+v.logo+".png"} width="32" height="32"/><span><b>{v.name}</b><small>{v.stage}</small></span><strong className="fw-amount">{euros(v.amount)}</strong></button>)}</div>
     <div className="fw-editor"><small>Fiche sponsor</small><h4>{d.name}</h4>
       <div className="fw-deliverable"><Clapperboard/><span><small>Livrable</small>{d.work}</span><b>{euros(d.amount)}</b></div>
       <label className="fw-field">Étape<select aria-label="Étape" value={d.stage} onChange={e=>update({stage:e.target.value})}>{stages.map(s=><option key={s}>{s}</option>)}</select></label>
       <label className="fw-field">Prochaine relance<input type="date" value={d.date} onChange={e=>update({date:e.target.value})}/></label>
-    </div></div></>;
+    </div></div></FeatureBlock>;
 }
 export default function FeatureWorkspace() {
-  const [area,setArea]=useState<Area>("ideas"),[filter,setFilter]=useState("");
+  const [filter,setFilter]=useState("");
   const [ready,setReady]=useState(false);
   useEffect(()=>setReady(true),[]);
-  const dest=(id:string)=>{setFilter(id);setArea("contacts");};
-  return <section id="fonctionnalites" className="landing-extras" aria-labelledby="extras-title"><div className="oi-wide"><h2 id="extras-title">Les autres fonctionnalités</h2>
-    <div className="fw-shell">
-    <fieldset className="fw-layout" disabled={!ready} aria-label="Démo interactive Hybana"><nav aria-label="Fonctionnalités de la démo">{areas.map(({id,label,icon:Icon})=><button key={id} aria-current={area===id?"page":undefined} onClick={()=>setArea(id)}><Icon/>{label}</button>)}</nav>
-    <div className="fw-main"><div hidden={area!=="ideas"}><Ideas/></div><div hidden={area!=="resources"}><Resources openContacts={dest}/></div><div hidden={area!=="contacts"}><Contacts key={filter} filter={filter} change={setFilter}/></div><div hidden={area!=="sponsors"}><Sponsors/></div></div></fieldset>
-    </div></div></section>;
+  function openContacts(id:string) {
+    setFilter(id);
+    const panel=document.getElementById("fw-contacts");
+    if (!panel) return;
+    if (panel.hasAttribute("popover")) panel.showPopover();
+    else panel.scrollIntoView({block:"center"});
+    panel.focus({preventScroll:true});
+  }
+  return <section id="fonctionnalites" className="landing-extras" aria-labelledby="extras-title">
+    <div className="oi-wide">
+      <h2 id="extras-title">Les autres fonctionnalités</h2>
+      <div className="fw-shell">
+        <fieldset className="fw-layout" disabled={!ready} aria-label="Démos interactives Hybana">
+          <div className="fw-grid">
+            <Ideas/>
+            <Resources openContacts={openContacts}/>
+            <Contacts filter={filter} change={setFilter}/>
+            <Sponsors/>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </section>;
 }

@@ -1,18 +1,13 @@
-.fw-shell { margin:clamp(24px,4vw,48px) auto 0; max-width:1100px; color:#ececf1; color-scheme:dark; font-size:14px; line-height:1.5; }
+.fw-shell { margin:clamp(24px,4vw,48px) 0 0; color:#ececf1; color-scheme:dark; font-size:14px; line-height:1.5; }
 .fw-shell * { box-sizing:border-box; }
-.fw-shell [hidden] { display:none!important; }
 .fw-shell button,.fw-shell input,.fw-shell textarea,.fw-shell select { font:inherit; }
 .fw-shell button { cursor:pointer; }
 .fw-shell :focus-visible { outline:2px solid #bdacf8; outline-offset:3px; }
 .fw-shell button:disabled { opacity:.5; cursor:default; }
 .fw-shell svg { width:17px; height:17px; flex:none; stroke-width:1.65; }
 .fw-layout { min-width:0; border:0; margin:0; padding:0; }
-.fw-layout nav { display:flex; flex-wrap:wrap; gap:4px 16px; border-bottom:1px solid #ffffff26; }
-.fw-layout nav button,.fw-rows button,.fw-subtle,.fw-primary,.fw-text-button,.fw-links button,.fw-preview button { color:inherit; display:flex; align-items:center; gap:8px; background:transparent; border:0; }
-.fw-layout nav button { padding:12px 4px; color:#b5b1bd; border-bottom:2px solid transparent; }
-.fw-layout nav button[aria-current] { border-color:#b9a2ff; color:#ede5ff; }
-.fw-layout nav button:hover,.fw-text-button:hover,.fw-links button:hover { color:white; }
-.fw-main { padding-top:clamp(20px,3vw,34px); min-width:0; }
+.fw-rows button,.fw-subtle,.fw-primary,.fw-text-button,.fw-links button,.fw-preview button { color:inherit; display:flex; align-items:center; gap:8px; background:transparent; border:0; }
+.fw-text-button:hover,.fw-links button:hover { color:white; }
 .fw-heading,.fw-actions,.fw-filter,.fw-preview header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .fw-heading { margin-bottom:18px; }
 .fw-heading h3,.fw-editor h4 { margin:0; color:#f3f1f5; font-weight:600; letter-spacing:-.03em; }
@@ -20,7 +15,7 @@
 .fw-shell small,.fw-field,.fw-filter label { color:#b4afba; font-size:12px; }
 .fw-primary,.fw-subtle { border:1px solid #ffffff39; padding:8px 13px; border-radius:7px; min-height:40px; }
 .fw-shell .fw-primary { background:#ded6f5; color:#251f30; }
-.fw-split { display:grid; grid-template-columns:minmax(210px,.85fr) minmax(0,1.35fr); gap:clamp(20px,4vw,48px); align-items:start; }
+.fw-split { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:16px; align-items:start; }
 .fw-master,.fw-rows,.fw-editor,.fw-field,.fw-links { display:grid; min-width:0; gap:8px; }
 .fw-shell :is(input,textarea,select) { border:1px solid #ffffff36; color:inherit; border-radius:5px; background:transparent; min-width:0; padding:8px 10px; }
 .fw-shell option { background:#222125; color:white; }
@@ -71,8 +66,6 @@
 .fw-deliverable small { display:block; }
 .fw-deliverable b { margin-left:auto; }
 @media(max-width:620px){
-  .fw-layout nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 8px; }
-  .fw-layout nav button { font-size:13px; }
   .fw-split { grid-template-columns:1fr; gap:20px; }
   .fw-paper { padding-right:13px; }
   .fw-heading { gap:8px; }
@@ -81,4 +74,42 @@
   .fw-filter select { flex:1; width:0; }
   .fw-shell :is(input,select) { font-size:16px; }
   .fw-guides { gap:0; }
+}
+.fw-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,3vw,44px); }
+.fw-block { min-width:0; border-top:1px solid #ffffff36; padding-top:18px; container-type:inline-size; }
+.fw-panel { min-width:0; color:inherit; }
+.fw-tile,.fw-panel-close { display:none; }
+.fw-guides { gap:2px; margin:clamp(20px,5cqw,42px) auto; }
+.fw-filter label { min-width:0; }
+.fw-filter select { min-width:0; flex:1; }
+@container (max-width:465px) {
+  .fw-split { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .fw-master .fw-rows { max-height:125px; overflow:auto; }
+  .fw-heading h3 { font-size:22px; }
+}
+@media(max-width:700px) {
+  .fw-grid { gap:22px 14px; }
+  .fw-block { padding:0; }
+  .fw-tile { width:100%; display:block; padding:12px 0 0; color:inherit; background:none; border:none; text-align:left; }
+  .fw-tile-title { display:flex; align-items:center; justify-content:space-between; gap:2px; min-height:40px; font-size:clamp(14px,3.8vw,20px); font-weight:650; line-height:1.15; }
+  .fw-tile-title svg { width:13px; color:#c8b6ee; }
+  .fw-tile-art { display:flex; align-items:center; height:clamp(130px,32vw,200px); overflow:hidden; }
+  .fw-mini-note { display:grid; align-content:start; width:100%; height:86%; overflow:hidden; padding:8px 10px; border-top:4px solid #bca56f; color:#42392b; background:repeating-linear-gradient(transparent 0 17px,#9b91794a 17px 18px),#f1ead5; font:12px/18px Georgia,serif; }
+  .fw-mini-note b { font-size:14px; }
+  .fw-mini-note span { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .fw-mini-books { width:100%; display:flex; align-items:center; justify-content:center; padding-inline:4%; }
+  .fw-mini-books img { width:39%; height:auto; }
+  .fw-mini-books img+img { margin-left:-6%; }
+  .fw-mini-file { min-width:0; width:100%; display:grid; border-block:1px solid #ffffff2b; padding:5px 0; gap:4px; font:10px/1.5 ui-monospace,monospace; }
+  .fw-mini-file b { color:#e7d7ac; font-weight:500; }
+  .fw-mini-file code { white-space:pre; overflow:hidden; font:inherit; }
+  .fw-mini-deals { width:100%; }
+  .fw-mini-deals>span { display:flex; align-items:center; gap:4px; padding:5px 0; border-bottom:1px solid #ffffff25; font-size:clamp(10px,2.4vw,13px); }
+  .fw-mini-deals img { height:16px; width:16px; }
+  .fw-mini-deals em { margin-left:auto; font-style:normal; white-space:nowrap; }
+  .fw-panel:not(:popover-open) { display:none; }
+  .fw-panel:popover-open { position:fixed; inset:0; margin:auto; width:min(94vw,560px); max-height:86dvh; overflow:auto; overscroll-behavior:contain; padding:18px; border:1px solid #514c5a; border-radius:12px; background:#171619; color:#ececf1; }
+  .fw-panel::backdrop { background:#08080bd6; }
+  .fw-panel-close { display:flex; align-items:center; justify-content:center; margin:0 0 4px auto; width:38px; height:38px; border:0; border-radius:6px; background:#ffffff0b; color:inherit; }
+  .fw-panel .fw-split { grid-template-columns:minmax(0,1fr); }
 }
