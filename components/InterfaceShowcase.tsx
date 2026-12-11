@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowUpRight, CalendarDays, Check, CheckCheck, CircleCheck, FileImage, Image as ImageIcon, Layers, Link2, MessageSquareText, Pause, Play, RotateCcw, Scissors, Send } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, CalendarDays, Check, CheckCheck, CircleCheck, FileImage, Image as ImageIcon, Link2, MessageSquareText, Scissors, Send } from "lucide-react";
 
 const steps = [
   { id: "creer", label: "Crée", title: "Pars de la conversation que tu as déjà.", benefit: "Ton IA connaît les exemples, le ton et le brief que tu lui as donnés. Demande-lui de déposer le texte et son visuel dans Hybana. Tu retrouves le brouillon prêt à relire.", view: "Brouillons" },
@@ -18,7 +18,7 @@ const channels = [
   { name: "Instagram", caption: "Modifier un seul objet sur une image ? Fais défiler les cinq nouveautés de Nano Banana 3.", day: "Ven", hour: "18 h", logo: "instagram" },
 ];
 const durations = [1800, 2100, 2200, 2100];
-type DemoProps = { beat: number; playing: boolean; manual: () => void };
+type DemoProps = { beat: number; playing: boolean; manualMode:boolean; lap:number; manual: () => void };
 function Network({name}: {name: string}) {
   return <img className="story-network" src={`/demo/hero/networks/${name}.png`} width="19" height="19" alt=""/>;
 }
@@ -39,51 +39,76 @@ function Prepare({beat}: DemoProps) {
   </div>;
 }
 
-function Studio({beat,playing,manual}: DemoProps) {
-  const [picked,setPicked] = useState<{image:boolean;cut:boolean;right:boolean} | null>(null);
-  const state = picked ?? {image:beat>=2,cut:beat>=1,right:beat>=3};
-  const {image,cut,right}=state;
-  const video=useRef<HTMLVideoElement>(null);
+const covers = [
+  ["claude-code", "Claude Code : il bosse, pas moi"],
+  ["claude-code-2", "Claude Code : vous l’utilisez mal"],
+  ["gemini", "Gemini pour les entreprises"],
+  ["nano-banana", "Nano Banana : la claque"],
+  ["claude-code-3", "Claude Code : de deux heures à deux minutes"],
+  ["tier-list", "Le classement des IA vidéo"],
+  ["kling", "Kling 4.0"],
+  ["duel-ia", "Duel des IA vidéo"],
+] as const;
+const coverSrc = (index:number) => "/demo/proof/covers/"+covers[index][0]+".webp";
+
+function Studio({beat,playing,manual,manualMode,lap}: DemoProps) {
+  const [picked,setPicked] = useState({image:false,cut:false,index:0});
+  const state = manualMode ? picked : {image:beat>=2,cut:beat>=1,index:(lap*2+Math.max(0,beat-2))%covers.length};
+  const {image,cut,index}=state;
+  const film=useRef<HTMLVideoElement>(null);
   const [started,setStarted]=useState(false);
-  const [second,setSecond]=useState(12);
+  const [time,setTime]=useState(0);
   useEffect(()=>{
-    const film=video.current;
-    if (!film) return;
-    if (!playing || image) { film.pause(); return; }
+    const video=film.current;
+    if(!video || !playing || image) return;
     setStarted(true);
-    function run() {
-      if (!film) return;
-      film.currentTime=cut ? 8 : 0;
-      void film.play().catch(()=>{});
+    function run(){
+      if(!video) return;
+      video.currentTime=cut ? 8 : 0;
+      void video.play().catch(()=>{});
     }
-    if (film.readyState>=1) run();
-    else film.addEventListener("loadedmetadata",run,{once:true});
-    return ()=>{film.removeEventListener("loadedmetadata",run);film.pause();};
+    if(video.readyState>=1) run();
+    else video.addEventListener("loadedmetadata",run,{once:true});
+    return ()=>{video.removeEventListener("loadedmetadata",run);video.pause();};
   },[playing,cut,image]);
-  const change=(patch:Partial<typeof state>)=>{manual();setPicked({...state,...patch});};
+  const change=(patch:Partial<typeof state>)=>{setPicked({...state,...patch});manual();};
+  const seek=(at:number)=>{
+    change({image:false});
+    setStarted(true);
+    if(film.current) film.current.currentTime=at;
+    setTime(at);
+  };
   return <div className="story-editor">
-    <div className="story-toolbar"><div className="story-switch" aria-label="Mode du Studio">
-      <button aria-pressed={!image} onClick={()=>change({image:false})}><Scissors/>Montage</button>
-      <button aria-pressed={image} onClick={()=>change({image:true})}><ImageIcon/>Miniature</button>
-    </div></div>
-    <div className="story-film">
-      <video ref={video} poster={cover} src={started || playing ? "/demo/proof/studio-review.mp4" : undefined} preload="metadata" muted playsInline onTimeUpdate={event=>setSecond(9+Math.floor(event.currentTarget.currentTime))} aria-label="Extrait du film de présentation" style={{visibility:image?"hidden":"visible"}}/>
-      {image && <><img className="story-cover" src={cover} alt="Miniature du film de présentation"/><div className={"story-layer"+(right?" right":"")}><i/><i/><i/><i/>Dans les coulisses<br/>de Hybana</div></>}
-      {!image && <span className="story-time">00:{String(second).padStart(2,"0")} / {cut?"00:59":"01:04"}</span>}
-    </div>
+    <div className="story-monitor">
+      <div className="story-toolbar"><div className="story-switch" aria-label="Mode du Studio">
+        <button aria-pressed={!image} onClick={()=>change({image:false})}><Scissors/>Montage</button>
+        <button aria-pressed={image} onClick={()=>change({image:true})}><ImageIcon/>Miniatures</button>
+      </div></div>
+      <div className="story-film">
+        <video ref={film} poster={cover} src={started || playing ? "/demo/proof/studio-review.mp4" : undefined} preload="metadata" muted playsInline onTimeUpdate={e=>setTime(e.currentTarget.currentTime)} aria-label="Extrait du film de présentation" style={{visibility:image?"hidden":"visible"}}/>
+        {image ? <img key={index} className="story-cover" src={coverSrc(index)} alt={covers[index][1]}/> : <span className="story-time">00:{String(9+Math.floor(time)).padStart(2,"0")}</span>}
+      </div></div>
+
     <div className="story-editor-base">
-      {image ? <div className="story-layer-track"><Layers/> <span>Titre de la miniature</span><i>Aa</i></div> :
-        <div className={"story-timeline"+(cut?" cut":"")} aria-label="Passage sélectionné dans la vidéo"><i/><em/></div>}
-      <div className="story-edit-action"><span>{image?"Calque de texte":cut?"5 secondes retirées":"Passage de 00:12 à 00:17"}</span>
-        {image?<button onClick={()=>change({right:!right})}>Placer à {right?"gauche":"droite"}</button>:<button onClick={()=>change({cut:!cut})}>{cut?"Annuler la coupe":"Retirer le passage"}</button>}
+      <div className="story-time-ruler" aria-hidden="true">{[9,12,15,18,21].map(t=><span key={t}>00:{String(t).padStart(2,"0")}</span>)}</div>
+      <div className={"story-sequence"+(cut?" is-cut":"")} aria-label="Timeline du montage">
+        <div className="story-filmstrip"/><div className="story-wave"/><i className="story-region"/><i className="story-playhead" style={{left:Math.min(99.6,time/12*100)+"%"}}/>
+        <input aria-label="Position dans l’extrait" type="range" min="0" max="11.95" step=".05" value={Math.min(time,11.95)} onChange={e=>seek(Number(e.target.value))}/>
       </div>
+      <div className="story-edit-action"><span>{cut?"5 secondes retirées":"Passage de 00:12 à 00:17"}</span><button onClick={()=>change({cut:!cut,image:false})}>{cut?"Annuler la coupe":"Retirer le passage"}</button></div>
     </div>
+      <aside className="story-gallery" aria-label="Galerie de miniatures"><h4>Miniatures <small>{covers.length}</small></h4>
+        <div>{covers.map(([slug,title],i)=><button key={slug} onClick={()=>change({index:i,image:true})} type="button" aria-label={title} aria-pressed={image && index===i}>
+          <img src={coverSrc(i)} width="160" height="90" loading="lazy" alt=""/>
+        </button>)}</div>
+      </aside>
   </div>;
 }
 
-function Publish({beat,manual}: DemoProps) {
+
+function Publish({beat,manual,manualMode}: DemoProps) {
   const [picked,setPicked]=useState<{index:number;scheduled:boolean[]} | null>(null);
-  const {index,scheduled}=picked ?? {index:beat>=2?1:0,scheduled:[beat>=1,beat>=3]};
+  const {index,scheduled}=manualMode && picked ? picked : {index:beat>=2?1:0,scheduled:[beat>=1,beat>=3]};
   const c=channels[index];
   return <div className="story-publish">
     <div className="story-post"><div className="story-switch" aria-label="Version de la publication">
@@ -139,9 +164,10 @@ function Scene({index}: {index:number}) {
   const frame=useRef<HTMLDivElement>(null);
   const [visible,setVisible]=useState(false);
   const [reduced,setReduced]=useState(false);
-  const [beat,setBeat]=useState(0);
-  const [mode,setMode]=useState<"auto"|"paused"|"manual"|"done">("auto");
-  const [take,setTake]=useState(0);
+  const [tick,setTick]=useState(0);
+  const [manualMode,setManualMode]=useState(false);
+  const [interactions,setInteractions]=useState(0);
+  const beat=tick%4;
   useEffect(()=>{
     const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync=()=>setReduced(preference.matches);
@@ -155,58 +181,56 @@ function Scene({index}: {index:number}) {
     document.addEventListener("visibilitychange",syncVisible);
     return ()=>{observer.disconnect();preference.removeEventListener("change",sync);document.removeEventListener("visibilitychange",syncVisible);};
   },[]);
-  const playing=visible && mode==="auto" && (!reduced || take>0);
+  const playing=visible && !manualMode && !reduced;
+  const duration=index===1 ? [3000,3500,2800,2800][beat] : durations[beat];
   useEffect(()=>{
     if(!playing) return;
-    const timer=window.setTimeout(()=>{if(beat===3)setMode("done");else setBeat(beat+1);},durations[beat]);
+    const timer=window.setTimeout(()=>setTick(t=>t+1),duration);
     return ()=>window.clearTimeout(timer);
-  },[playing,beat]);
-  const replay=mode==="done" || mode==="manual" || (reduced && take===0);
-  const control=replay?"Rejouer":mode==="paused"?"Reprendre":"Pause";
-  function act(){
-    if(replay){setBeat(0);setTake(v=>v+1);setMode("auto");}
-    else setMode(mode==="paused"?"auto":"paused");
-  }
+  },[playing,tick,duration]);
+  useEffect(()=>{
+    if(!manualMode || !visible || reduced) return;
+    const timer=window.setTimeout(()=>{setManualMode(false);setTick(0);},8000);
+    return ()=>window.clearTimeout(timer);
+  },[interactions,manualMode,visible,reduced]);
   const Demo=demos[index];
-  const shown=reduced && take===0 && mode!=="manual"?3:beat;
-  return <div ref={frame} className="story-window" data-beat={shown} data-running={playing} data-state={mode} data-started={visible || beat>0}>
-    <div className="story-brand"><img src="/logo.png" width="21" height="21" alt=""/>HYBANA<span>{steps[index].view}</span>
-      <button type="button" className="story-control" onClick={act} title={control+" la démonstration"} aria-label={control+" la démonstration "+steps[index].label}>{replay?<RotateCcw/>:mode==="paused"?<Play/>:<Pause/>}</button></div>
-    <Demo key={take} beat={shown} playing={playing} manual={()=>{setBeat(shown);setMode("manual");}}/>
+  return <div ref={frame} className="story-window" data-beat={reduced?3:beat} data-running={playing}>
+    <div className="story-brand"><img src="/logo.png" width="21" height="21" alt=""/>HYBANA<span>{steps[index].view}</span></div>
+    <Demo beat={reduced?3:beat} lap={Math.floor(tick/4)} playing={playing} manualMode={manualMode} manual={()=>{setManualMode(true);setInteractions(n=>n+1);}}/>
   </div>;
 }
 
 export default function InterfaceShowcase() {
-  const root=useRef<HTMLElement>(null);
-  const [active,setActive]=useState(0);
+  const chapters=useRef<HTMLDivElement>(null);
   useEffect(()=>{
-    const host=root.current;
-    if (!host) return;
-    const articles=Array.from(host.querySelectorAll<HTMLElement>(".story-step"));
-    const header=document.querySelector<HTMLElement>("#header");
-    let raf=0;
+    const host=chapters.current;
+    if(!host) return;
+    const dots=Array.from(host.querySelectorAll<HTMLElement>(".story-dot"));
+    const rail=host.querySelector<HTMLElement>(".story-rail");
+    if(!rail || dots.length<2) return;
+    let frame=0;
     function measure(){
-      raf=0;
-      const top=Math.max(0,header?.getBoundingClientRect().bottom ?? 60);
-      host!.style.setProperty("--story-top",top+"px");
-      const line=top+Math.min(window.innerHeight*.31,240);
-      let current=0;
-      articles.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line+1)current=i;});
-      const rect=articles[current].getBoundingClientRect();
-      const p=Math.max(0,Math.min(1,(line-rect.top)/Math.max(1,rect.height)));
-      host!.style.setProperty("--story-progress",String((current+p)/articles.length));
-      setActive(current);
+      frame=0;
+      const first=dots[0].getBoundingClientRect();
+      const last=dots[dots.length-1].getBoundingClientRect();
+      const start=first.top+first.height/2;
+      const length=Math.max(1,last.top+last.height/2-start);
+      const mark=window.innerHeight*.5;
+      rail!.style.top=start-host!.getBoundingClientRect().top+"px";
+      rail!.style.height=length+"px";
+      rail!.style.setProperty("--filled",String(Math.max(0,Math.min(1,(mark-start)/length))));
+      dots.forEach(dot=>{const r=dot.getBoundingClientRect();dot.dataset.reached=String(r.top+r.height/2<=mark);});
     }
-    const queue=()=>{if(!raf)raf=window.requestAnimationFrame(measure);};
+    const queue=()=>{if(!frame)frame=requestAnimationFrame(measure);};
     measure();window.addEventListener("scroll",queue,{passive:true});window.addEventListener("resize",queue);
-    const resize=new ResizeObserver(queue);resize.observe(host);if(header)resize.observe(header);
-    return ()=>{resize.disconnect();window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);window.cancelAnimationFrame(raf);};
+    const observer=new ResizeObserver(queue);observer.observe(host);
+    return ()=>{observer.disconnect();window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);cancelAnimationFrame(frame);};
   },[]);
-  return <section className="hyb-story" id="comment" ref={root} aria-label="Comment fonctionne Hybana">
-    <div className="oi-wide"><nav className="story-nav" aria-label="Étapes de la démonstration">{steps.map((s,i)=><a key={s.id} href={"#"+s.id} aria-current={active===i?"step":undefined}><span>0{i+1}</span>{s.label}</a>)}<i aria-hidden="true"/></nav>
-      {steps.map((s,index)=><article className="story-step" key={s.id} id={s.id}><header className="story-intro">
+  return <section className="hyb-story" id="comment" aria-label="Comment fonctionne Hybana">
+    <div className="oi-wide"><div className="story-chapters" ref={chapters}><div className="story-rail" aria-hidden="true"><i/></div>
+      {steps.map((s,index)=><article className="story-step" key={s.id} id={s.id}><i className="story-dot" aria-hidden="true"/><header className="story-intro">
         <div className="story-index"><span>0{index+1}</span>{s.label}</div><h2>{s.title}</h2><p>{s.benefit}</p></header>
-        <Scene index={index}/></article>)}
+        <Scene index={index}/></article>)}</div>
       <a className="btn btn--primary btn--lg" href={appUrl}>Créer mon espace Hybana <span aria-hidden="true">→</span></a>
     </div>
   </section>;

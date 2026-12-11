@@ -7,6 +7,7 @@ import SoftwareJsonLd from "@/components/SoftwareJsonLd";
 import InterfaceShowcase from "@/components/InterfaceShowcase";
 
 export const dynamic = "force-static";
+export const metadata = { title: { absolute: "Hybana" } };
 
 // Reviewed, repository-owned HTML; read at build time, with no visitor input.
 const appUrl = (process.env.NEXT_PUBLIC_HYBANA_APP_URL || "https://app.hybana.com").replace(/\/$/, "");
