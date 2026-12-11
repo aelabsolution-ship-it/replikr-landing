@@ -18,6 +18,7 @@ import "./story.css";
 import "./claude-conversation.css";
 import "./demo-editorial.css";
 import "./landing-sections.css";
+import "./feature-workspace.css";
 
 // Typographie façon Raycast : Inter partout (titres, texte, interface).
 const interFont = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
