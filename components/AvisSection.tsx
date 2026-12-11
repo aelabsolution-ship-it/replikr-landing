@@ -11,7 +11,7 @@ const AVIS: Avis[] = [
   {
     name: "Fatimata",
     role: "Consultante et architecte CRM",
-    testimonial: "Avant, je passais mes dimanches à écrire mes derniers documents. Maintenant je dépose ma dernière vidéo et j’ai tout en 20 minutes. Je relis, j’ajuste deux phrases, c’est prêt.",
+    testimonial: "Je relis, j’ajuste deux phrases, c’est prêt.",
     imgSrc: "/avis/fatimata.webp",
   },
   {
@@ -22,7 +22,7 @@ const AVIS: Avis[] = [
   {
     name: "François",
     role: "Consultant SEO",
-    testimonial: "Ce qui m’a convaincu, c’est que les textes sonnent comme moi. Mes abonnés n’ont vu aucune différence, sauf que je publie trois fois plus.",
+    testimonial: "Ce qui m’a convaincu, c’est que les textes sonnent comme moi.",
   },
   {
     // À REMPLACER par l'avis réel de Catherine.
@@ -49,7 +49,7 @@ const AVIS: Avis[] = [
     // Avis réel d'Arthur (27 sept.), publication accordée. Extrait mot pour mot de son avis.
     name: "Arthur",
     role: "Conseiller en IA",
-    testimonial: "L’interface est fluide. On passe d’une étape à l’autre sans friction. Le calendrier fait la différence. Tous les posts de la semaine apparaissent d’un coup d’œil, jour par jour.",
+    testimonial: "Le calendrier fait la différence. Tous les posts de la semaine apparaissent d’un coup d’œil, jour par jour.",
     imgSrc: "/avis/arthur.webp",
   },
 ];

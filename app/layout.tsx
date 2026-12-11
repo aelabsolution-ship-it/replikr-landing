@@ -14,6 +14,7 @@ import "./hero-motion.css";
 import "./vsl.css";
 import "./layout-spacing.css";
 import "./interface-motion.css";
+import "./story.css";
 import "./demo-editorial.css";
 
 // Typographie façon Raycast : Inter partout (titres, texte, interface).
