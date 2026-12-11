@@ -45,6 +45,7 @@
 .fw-preview header { flex-wrap:nowrap; padding:10px 16px; }
 .fw-preview header button { padding:9px; }
 .fw-preview img { display:block; max-width:100%; width:auto; height:auto; max-height:65dvh; margin:auto; }
+.fw-resource-intro { margin:8px 0 0; max-width:55ch; color:#c0bbc8; line-height:1.55; }
 .fw-preview .fw-resource-contacts { margin:2px auto 12px; padding:7px 12px; color:#d9cafa; }
 .fw-file { border-block:1px solid #ffffff36; }
 .fw-filter { padding:10px 0; border-bottom:1px solid #ffffff21; }

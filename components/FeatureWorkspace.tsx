@@ -93,8 +93,13 @@ function Resources({openContacts}:{openContacts:(id:string)=>void}) {
   const dialog=useRef<HTMLDialogElement>(null);
   const [picked,setPicked]=useState(0);
   const chosen=guides[picked];
-  return <FeatureBlock id="fw-resources" title="Mes ressources" preview={<span className="fw-mini-books">{guides.map(g=><img key={g.id} src={"/demo/resources/"+g.id+".webp"} alt="" loading="lazy"/>)}</span>}>
-    <header className="fw-heading"><h3>Mes ressources</h3></header>
+  const title="Ressources et prospects";
+  const count=contacts.filter(contact=>contact[2]===picked).length;
+  return <FeatureBlock id="fw-resources" title={title} preview={<span className="fw-mini-books">{guides.map(g=><img key={g.id} src={"/demo/resources/"+g.id+".webp"} alt="" loading="lazy"/>)}</span>}>
+    <header className="fw-heading"><div>
+      <h3>{title}</h3>
+      <p className="fw-resource-intro">Stocke tes guides dans Hybana et partage leur page de capture. Tu retrouves, pour chaque guide, les prospects qui ont laissé leur e-mail pour le recevoir.</p>
+    </div></header>
     <div className="fw-guides">{guides.map((guide,index) =>
       <button key={guide.id} className="fw-cover" aria-label={"Ouvrir "+guide.title} onClick={()=>{
         setPicked(index);
@@ -106,7 +111,7 @@ function Resources({openContacts}:{openContacts:(id:string)=>void}) {
     <dialog className="fw-preview" ref={dialog} aria-labelledby="fw-preview-title" onClick={e=>{if(e.target===dialog.current)dialog.current.close();}}>
       <div><header><strong id="fw-preview-title">{chosen.title}</strong><button aria-label="Fermer l’aperçu" onClick={()=>dialog.current?.close()}><X/></button></header>
         <img src={"/demo/resources/"+chosen.id+".webp"} alt={chosen.title} width="660" height="865"/>
-        <button className="fw-resource-contacts" onClick={()=>{dialog.current?.close();openContacts(chosen.id);}}>Voir les contacts <ArrowRight/></button>
+        <button className="fw-resource-contacts" onClick={()=>{dialog.current?.close();openContacts(chosen.id);}}>{count===1 ? "Voir le prospect" : "Voir les "+count+" prospects"} <ArrowRight/></button>
       </div>
     </dialog></FeatureBlock>;
 }
