@@ -184,7 +184,7 @@ export const StaggerTestimonials: React.FC<{ testimonials: StaggerTestimonial[] 
           />
         );
       })}
-      <div className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 gap-3 lg:flex">
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-3">
         <button
           type="button"
           onClick={() => handleMove(-1)}

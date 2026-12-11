@@ -14,6 +14,7 @@ import "./hero-motion.css";
 import "./vsl.css";
 import "./layout-spacing.css";
 import "./interface-motion.css";
+import "./demo-editorial.css";
 
 // Typographie façon Raycast : Inter partout (titres, texte, interface).
 const interFont = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -23,7 +24,7 @@ const monoFont = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600
 
 // Titre et description visent les indépendants et formateurs (décision de Ludovic du 2026-12-02,
 // « Plutot les indépendant pour Hybana ») ; le H1 de la page reste celui qu'il a choisi.
-const title = "Hybana — Crée avec ton IA. Finalise et publie.";
+const title = "Hybana | Crée avec ton IA. Finalise et publie.";
 const promesse = "Crée ton contenu avec ton IA. Finalise et publie avec Hybana.";
 const description = "Crée ton contenu avec ton IA habituelle. Retrouve-le dans Hybana pour finaliser l’édition, relire et publier sur tes réseaux.";
 
