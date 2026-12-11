@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowUpRight, CalendarDays, Check, CheckCheck, CircleCheck, FileImage, Image as ImageIcon, Link2, MessageSquareText, Scissors, Send } from "lucide-react";
+import ClaudeConversation from "./ClaudeConversation";
+import { ArrowUpRight, CalendarDays, Check, Image as ImageIcon, Link2, Scissors } from "lucide-react";
 
 const steps = [
-  { id: "creer", label: "Crée", title: "Pars de la conversation que tu as déjà.", benefit: "Ton IA connaît les exemples, le ton et le brief que tu lui as donnés. Demande-lui de déposer le texte et son visuel dans Hybana. Tu retrouves le brouillon prêt à relire.", view: "Brouillons" },
+  { id: "creer", label: "Crée", title: "Pars de la conversation que tu as déjà.", benefit: "Ton IA connaît déjà ton ton et tes exemples. Demande-lui de créer ton infographie. Quand le visuel te plaît, un message suffit pour le publier sur ton compte LinkedIn connecté à Hybana.", view: "Brouillons" },
   { id: "editer", label: "Édite", title: "Coupe la vidéo. Ajuste sa miniature.", benefit: "Dans le Studio, compare deux versions, commente un passage précis et retire une longueur. Pour la miniature, déplace un titre ou ajoute une image en calque. Tu choisis ce que ton audience verra avant même de lancer la vidéo.", view: "Studio" },
   { id: "publier", label: "Publie", title: "Programme ta semaine sur tes réseaux.", benefit: "Relis le texte et le visuel ensemble, choisis le compte et programme son créneau. Le calendrier te montre ce qui part, où et quand. Tu peux préparer toute ta semaine en une seule fois.", view: "Publications" },
   { id: "suivre", label: "Suis", title: "Quel post t’a apporté des prospects ?", benefit: "Les stats te disent où ton contenu est vu. Un lien suivi vers ta ressource te montre ensuite les clics et les inscriptions attribués à chaque publication. Tu sais quel sujet mérite une suite.", view: "Données" },
@@ -23,20 +24,8 @@ function Network({name}: {name: string}) {
   return <img className="story-network" src={`/demo/hero/networks/${name}.png`} width="19" height="19" alt=""/>;
 }
 
-function Prepare({beat}: DemoProps) {
-  return <div className="story-compose">
-    <div className="story-chat"><h4><MessageSquareText/> Dans ton IA</h4>
-      <p className="story-request">Reprends le ton de mon dernier post. Explique les cinq nouveautés de Nano Banana 3 et joins mon infographie.</p>
-      <div className="story-file"><FileImage/><span>Nano Banana 3.png</span></div>
-      <div className="story-route" aria-hidden="true"><Send/><i/><ArrowDownToLine/></div>
-      <div className="story-receipt"><CheckCheck/> Brouillon reçu</div>
-    </div>
-    <div className="story-desk"><div className="story-draft">
-      <div className="story-draft-head"><Network name="linkedin"/><small>Brouillon LinkedIn</small></div>
-      <img className="story-paper" src={infographic} alt="Infographie Nano Banana 3 et ses cinq nouveautés" width="800" height="1000" loading="lazy"/>
-      <div className="story-draft-title"><strong>Nano Banana 3 : ce qui change</strong></div>
-    </div><span className="story-delivered" data-visible={beat >= 3}><CircleCheck/> Prêt à relire</span></div>
-  </div>;
+function Prepare({beat, playing}: DemoProps) {
+  return <ClaudeConversation beat={beat} playing={playing} infographic="/demo/proof/nano-banana-3.webp" />;
 }
 
 const covers = [
@@ -47,7 +36,7 @@ const covers = [
   ["claude-code-3", "Claude Code : de deux heures à deux minutes"],
   ["tier-list", "Le classement des IA vidéo"],
   ["kortex-cerveau", "Kortex : un seul cerveau"],
-  ["cowork-chat", "Claude Cowork : le chat a disparu"],
+  ["cowork-chat", "Le chat a disparu"],
 ] as const;
 const coverSrc = (index:number) => "/demo/proof/covers/"+covers[index][0]+".webp";
 
@@ -216,7 +205,7 @@ function Scene({index}: {index:number}) {
     return ()=>{observer.disconnect();preference.removeEventListener("change",sync);document.removeEventListener("visibilitychange",syncVisible);};
   },[]);
   const playing=visible && !manualMode && !reduced;
-  const duration=index===1 ? [3000,3500,2800,2800][beat] : durations[beat];
+  const duration = index === 0 ? [4500, 3400, 2800, 4200][beat] : index === 1 ? [3000, 3500, 2800, 2800][beat] : durations[beat];
   useEffect(()=>{
     if(!playing) return;
     const timer=window.setTimeout(()=>setTick(t=>t+1),duration);
@@ -229,7 +218,7 @@ function Scene({index}: {index:number}) {
   },[interactions,manualMode,visible,reduced]);
   const Demo=demos[index];
   return <div ref={frame} className="story-window" data-beat={reduced?3:beat} data-running={playing}>
-    <div className="story-brand"><img src="/logo.png" width="21" height="21" alt=""/>HYBANA<span>{steps[index].view}</span></div>
+    {index !== 0 && <div className="story-brand"><img src="/logo.png" width="21" height="21" alt=""/>HYBANA<span>{steps[index].view}</span></div>}
     <Demo beat={reduced?3:beat} lap={Math.floor(tick/4)} playing={playing} manualMode={manualMode} manual={()=>{setManualMode(true);setInteractions(n=>n+1);}}/>
   </div>;
 }
