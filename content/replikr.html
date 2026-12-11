@@ -21,14 +21,50 @@
   </div>
 </section>
 <section id="fonctionnalites" class="landing-extras" aria-labelledby="extras-title">
-  <div class="oi-wide landing-extras__layout">
+  <div class="oi-wide">
     <h2 id="extras-title">Les autres fonctionnalités</h2>
-    <dl>
-      <div><dt>Bloc-notes vidéo</dt><dd>Garde une idée de tournage, ajoute tes notes et relie-la à une vidéo existante. Tu retrouves le fil quand tu prépares la suite.</dd><dd class="feature-preview"><div class="extra-art extra-ideas" aria-hidden="true"><div class="idea-sheet"><small>Idée de vidéo</small><strong>Mon prochain tuto</strong><span>↳ Suite du premier épisode</span></div></div></dd></div>
-      <div><dt>Bibliothèque de ressources</dt><dd>Réunis tes guides sur une page à partager. Chacun a sa couverture et sa page de capture pour les lecteurs qui veulent le recevoir.</dd><dd class="feature-preview"><div class="extra-art extra-library" aria-hidden="true"><div class="mini-book book-a"><small>Guide</small><strong>Mon guide</strong><span>✳</span></div><div class="mini-book book-b"><small>Fiche pratique</small><strong>6 réglages</strong><span>01 / 06</span></div></div></dd></div>
-      <div><dt>Export des contacts</dt><dd>Récupère les inscrits en CSV ou envoie-les dans ta liste Brevo si elle est connectée. Tu peux reprendre la conversation après le téléchargement.</dd><dd class="feature-preview"><div class="extra-art extra-contacts" aria-hidden="true"><div class="csv-file"><b>.CSV</b><i></i><i></i></div><div><small>Export</small><strong>contacts.csv</strong></div></div></dd></div>
-      <div><dt>Suivi des sponsors</dt><dd>Retrouve le montant convenu, le livrable et la prochaine relance de chaque partenariat. Suis-le jusqu’à l’encaissement.</dd><dd class="feature-preview"><div class="extra-art extra-sponsors" aria-hidden="true"><div><small>Partenariat vidéo</small><span><i></i>Signé</span><span><i></i>Livré</span><span><i></i>Payé</span></div></div></dd></div>
-    </dl>
+    <div class="feature-gallery">
+      <article class="feature-card">
+        <div class="feature-copy"><h3>Bloc-notes vidéo</h3><p>Note une accroche dès qu’elle te vient et relie l’idée à un épisode déjà tourné. Tu retrouves les deux au moment de préparer la suite.</p></div>
+        <div class="feature-scene notebook-scene" role="img" aria-label="Carnet ligné avec une idée de tournage, deux notes manuscrites et un épisode lié.">
+          <div class="paper-pad" aria-hidden="true">
+            <div class="pad-rings"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="pad-content"><small>Idée de tournage</small><strong>Mon IA sans Wi-Fi</strong><ul><li>Filmer le test dans le train</li><li>Comparer les deux réponses</li></ul></div>
+            <div class="pad-link"><span>↳</span> Suite de « Une IA sur mon PC »</div>
+          </div>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="feature-copy"><h3>Bibliothèque de ressources</h3><p>Regroupe tes guides sur une page à partager. Les lecteurs voient la couverture, choisissent le guide et laissent leur adresse pour le recevoir.</p></div>
+        <div class="feature-scene library-scene">
+          <figure><img src="/demo/resources/cowork-en-une-page.webp" width="700" height="991" alt="Première page du guide Cowork en une page" loading="lazy"><figcaption>Cowork en une page</figcaption></figure>
+          <figure><img src="/demo/resources/proteger-ses-donnees.webp" width="700" height="991" alt="Première page du guide Protéger ses données en utilisant l’IA" loading="lazy"><figcaption>Protéger ses données avec l’IA</figcaption></figure>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="feature-copy"><h3>Export des contacts</h3><p>Récupère les inscrits à tes ressources dans un fichier CSV, ou envoie-les dans ta liste Brevo si elle est connectée.</p></div>
+        <div class="feature-scene contacts-scene">
+          <div class="contact-sheet">
+            <div class="sheet-heading"><strong>Inscrits aux guides</strong><span>3 contacts</span></div>
+            <table aria-label="Exemple de contacts à exporter"><thead><tr><th>E-mail</th><th>Guide demandé</th></tr></thead>
+              <tbody><tr><td>lea@example.org</td><td>Cowork</td></tr><tr><td>sam@example.org</td><td>Données et IA</td></tr><tr><td>alex@example.org</td><td>Cowork</td></tr></tbody>
+            </table>
+            <div class="export-file"><span aria-hidden="true">↓</span><strong>contacts.csv</strong><small>Exporté</small></div>
+          </div>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="feature-copy"><h3>Suivi des sponsors</h3><p>Retrouve le livrable, le montant convenu et la prochaine relance de chaque partenariat, du premier échange à l’encaissement.</p></div>
+        <div class="feature-scene partners-scene">
+          <div class="partners-board"><div class="sheet-heading"><strong>Partenariats</strong><span>Exemple de suivi</span></div>
+            <ul><li><b>NordVPN</b><span class="deal-stage discussion">En discussion</span></li>
+            <li><b>Holly</b><span class="deal-stage signed">Signé</span></li>
+            <li><b>Higgsfield</b><span class="deal-stage delivered">Livré</span></li>
+            <li><b>Hostinger</b><span class="deal-stage paid">Payé</span></li></ul>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 <!-- avis-section -->
