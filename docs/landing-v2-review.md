@@ -14,3 +14,7 @@ Cette branche reste une proposition en brouillon. Aucune publication en producti
 ## Intégration de la première vidéo montée — 10 décembre
 L’aperçu local peut maintenant lire la V1 montée de 64,73 secondes. NEXT_PUBLIC_HYBANA_VSL_URL et NEXT_PUBLIC_HYBANA_VSL_POSTER configurent le MP4 et son affiche (HTTPS ou chemins locaux). Sans vidéo configurée, le bloc d’attente reste affiché. Les fichiers vidéo restent sur le disque des médias, hors du checkout Git. Une seule VSL dans le hero, contrôles natifs, pas de lecture automatique.
 Le montage V1 est à relire ; son intégration à l’aperçu ne vaut pas validation éditoriale ni publication en production.
+
+## Vidéo de présentation V2 du 11 décembre
+
+La page d’accueil sert par défaut le montage V5 validé dans Studio, avec une affiche extraite du film. Le MP4 et son affiche sont dans public/videos et portent le préfixe de l’empreinte du master. Les deux variables NEXT_PUBLIC_HYBANA_VSL restent disponibles pour les aperçus.
