@@ -92,7 +92,8 @@
   .oi-page .proof-flow { align-items: center; }
 }
 @media (max-width: 860px) {
-  .oi-page .phone--facebook { display: none; }
+  .oi-page .phone { --k: .27; }
+  .oi-page .phone--linkedin { --k: .315; }
 }
 @media (max-width: 760px) {
   .oi-page .proof-phones { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.5rem; padding: 1.5rem 1.5rem .5rem; gap: 1rem; }
