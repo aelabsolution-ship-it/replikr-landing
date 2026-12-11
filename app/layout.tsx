@@ -16,6 +16,7 @@ import "./layout-spacing.css";
 import "./interface-motion.css";
 import "./story.css";
 import "./demo-editorial.css";
+import "./landing-sections.css";
 
 // Typographie façon Raycast : Inter partout (titres, texte, interface).
 const interFont = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
