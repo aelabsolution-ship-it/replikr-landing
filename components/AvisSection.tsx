@@ -40,12 +40,6 @@ const AVIS: Avis[] = [
     imgSrc: "/avis/jessica.webp",
   },
   {
-    name: "Nadia",
-    role: "Entrepreneure IA et digital",
-    testimonial: "J’aurais pu construire ce système moi-même. Mais ce n’est pas là que je veux passer mon temps. Hybana repart de ma matière, et je relance Instagram sans devenir quelqu’un d’autre.",
-    imgSrc: "/avis/nadia.webp",
-  },
-  {
     // Avis réel d'Arthur (27 sept.), publication accordée. Extrait mot pour mot de son avis.
     name: "Arthur",
     role: "Conseiller en IA",

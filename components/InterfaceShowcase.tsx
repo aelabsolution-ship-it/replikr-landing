@@ -46,8 +46,8 @@ const covers = [
   ["nano-banana", "Nano Banana : la claque"],
   ["claude-code-3", "Claude Code : de deux heures à deux minutes"],
   ["tier-list", "Le classement des IA vidéo"],
-  ["kling", "Kling 4.0"],
-  ["duel-ia", "Duel des IA vidéo"],
+  ["kortex-cerveau", "Kortex : un seul cerveau"],
+  ["cowork-chat", "Claude Cowork : le chat a disparu"],
 ] as const;
 const coverSrc = (index:number) => "/demo/proof/covers/"+covers[index][0]+".webp";
 
