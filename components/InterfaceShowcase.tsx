@@ -41,11 +41,11 @@ function Prepare({beat}: DemoProps) {
 }
 
 const covers = [
+  ["claude-code-3", "Claude Code : de deux heures à deux minutes"],
   ["claude-code", "Claude Code : il bosse, pas moi"],
   ["claude-code-2", "Claude Code : vous l’utilisez mal"],
   ["gemini", "Gemini pour les entreprises"],
   ["nano-banana", "Nano Banana : la claque"],
-  ["claude-code-3", "Claude Code : de deux heures à deux minutes"],
   ["tier-list", "Le classement des IA vidéo"],
   ["kortex-cerveau", "Kortex : un seul cerveau"],
   ["cowork-chat", "Le chat a disparu"],
@@ -254,8 +254,7 @@ export function WorkflowOverview() {
       <div className="landing-workflow__copy">
         <h2 id="workflow-title">Ce que ça fait</h2>
         <p className="workflow-headline">Tu crées avec ton IA.<br />Tu finalises et publies avec Hybana.</p>
-        <p>Sur ton IA, prépare ton contenu avec les exemples et le ton que tu utilises déjà. Ici, une infographie prend forme dans la conversation. Quand elle te plaît, indique à ton IA sur quels réseaux la partager.</p>
-        <p>Hybana publie sur tes comptes connectés. Tu peux aussi retoucher ton visuel dans le Studio, choisir un créneau et suivre les clics et les inscriptions que ton post apporte.</p>
+        <p>Ici, une infographie prend forme dans ta conversation avec ton IA. Dis-lui où la publier : Hybana s’occupe du reste.</p>
       </div>
       <Scene index="conversation" />
     </div>

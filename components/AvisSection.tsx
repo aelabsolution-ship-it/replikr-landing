@@ -11,18 +11,18 @@ const AVIS: Avis[] = [
   {
     name: "Fatimata",
     role: "Consultante et architecte CRM",
-    testimonial: "Avant, je passais mes dimanches à écrire mes derniers documents. Maintenant je dépose ma dernière vidéo et j’ai tout en 20 minutes. Je relis, j’ajuste deux phrases, c’est prêt.",
+    testimonial: "Avant, je passais mes dimanches à écrire. Maintenant, je dépose ma vidéo et tout est prêt en 20 minutes.",
     imgSrc: "/avis/fatimata.webp",
   },
   {
     name: "Maxime",
     role: "Webdesigner",
-    testimonial: "Une note vocale enregistrée en marchant ce matin, et cet après-midi j’ai mon post LinkedIn et mon carrousel Instagram. Je ne m’attendais pas à ce que ce soit aussi simple.",
+    testimonial: "Une note vocale le matin en marchant. L’après-midi, mon post LinkedIn et mon carrousel sont prêts. Je ne pensais pas que ce serait aussi simple.",
   },
   {
     name: "François",
     role: "Consultant SEO",
-    testimonial: "Ce qui m’a convaincu, c’est que les textes sonnent comme moi. Mes abonnés n’ont vu aucune différence, sauf que je publie trois fois plus.",
+    testimonial: "Les textes sonnent comme moi. Mes abonnés ne voient aucune différence, sauf que je publie trois fois plus.",
   },
   {
     // À REMPLACER par l'avis réel de Catherine.
@@ -33,17 +33,17 @@ const AVIS: Avis[] = [
     provisoire: true,
   },
   {
-    // Avis réel de Jessica (28 sept.), extrait mot pour mot.
+    // Avis réel de Jessica (28 sept.), raccourci le 12 déc. avec l'accord des testeurs.
     name: "Jessica",
     role: "System designer",
-    testimonial: "Entre le manque de temps et le manque de connaissances pour créer du contenu vraiment pertinent, ce n’est pas toujours évident de s’y tenir. C’est justement là que Hybana fait toute la différence.",
+    testimonial: "Je manquais de temps et de connaissances pour créer du contenu pertinent. Hybana fait toute la différence.",
     imgSrc: "/avis/jessica.webp",
   },
   {
-    // Avis réel d'Arthur (27 sept.), publication accordée. Extrait mot pour mot de son avis.
+    // Avis réel d'Arthur (27 sept.), publication accordée, raccourci le 12 déc.
     name: "Arthur",
     role: "Conseiller en IA",
-    testimonial: "L’interface est fluide. On passe d’une étape à l’autre sans friction. Le calendrier fait la différence. Tous les posts de la semaine apparaissent d’un coup d’œil, jour par jour.",
+    testimonial: "L’interface est fluide, sans friction. Et le calendrier change tout : la semaine entière d’un coup d’œil.",
     imgSrc: "/avis/arthur.webp",
   },
 ];
@@ -72,7 +72,7 @@ export default function AvisSection() {
   return (
     <section className="section oi-avis" id="avis" aria-labelledby="avis-title">
       <div className="container">
-        <h2 id="avis-title">Leurs avis sur Hybana V1.</h2>
+        <h2 id="avis-title">Leurs avis sur Hybana.</h2>
       </div>
       <div className="dark oi-avis__stagger">
         <StaggerTestimonials testimonials={visibles} />
