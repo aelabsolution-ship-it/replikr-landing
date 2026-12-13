@@ -5,9 +5,14 @@ import FeatureWorkspace from "@/components/FeatureWorkspace";
 import AvisSection from "@/components/AvisSection";
 import HeroVsl from "@/components/HeroVsl";
 import SoftwareJsonLd from "@/components/SoftwareJsonLd";
+import AttenteLancement from "@/components/AttenteLancement";
+import { avantOuverture, maintenant } from "@/lib/lancement";
+import { blocListeAttente } from "@/lib/liste-attente";
 import InterfaceShowcase, { WorkflowOverview } from "@/components/InterfaceShowcase";
 
-export const dynamic = "force-static";
+// Rendue à chaque requête : la bascule de l'ouverture (lib/lancement.ts) se fait à l'heure
+// du serveur, sans déploiement. Le HTML de base reste lu une seule fois.
+export const dynamic = "force-dynamic";
 export const metadata = { title: { absolute: "Hybana" } };
 
 // Reviewed, repository-owned HTML; read at build time, with no visitor input.
@@ -28,23 +33,43 @@ if (!parts) throw new Error("Landing page must contain one main element");
 
 const [beforeAvis, afterAvis] = parts[2].split("<!-- avis-section -->");
 if (afterAvis === undefined) throw new Error("Missing avis section marker");
-function renderContent(html: string) {
+const heroActions = /<div class="oi-hero__actions">[\s\S]*?<\/div><p class="solo-trial">[\s\S]*?<\/p>/;
+if (!heroActions.test(beforeAvis)) throw new Error("Missing hero actions");
+const ctaNav = `<a href="${appUrl}" class="btn btn--primary btn--sm nav__cta">Commencer gratuitement</a>`;
+const ctaFin = `<a href="${appUrl}" class="mega-cta"><span>Commencer `;
+if (!parts[1].includes(ctaNav) || !afterAvis.includes(ctaFin)) throw new Error("Missing signup buttons");
+
+// Avant l'ouverture : compte à rebours et liste d'attente dans le héros, les boutons
+// d'inscription y mènent. « Se connecter » garde le lien vers l'app (l'app reste ouverte).
+function versionAttente(t: number) {
+  return {
+    header: parts![1].replace(ctaNav, `<a href="#liste-attente" class="btn btn--primary btn--sm nav__cta">Rejoindre la liste</a>`),
+    before: beforeAvis.replace(heroActions, blocListeAttente(t)),
+    after: afterAvis.replace(ctaFin, `<a href="#liste-attente" class="mega-cta"><span>Me prévenir `),
+  };
+}
+
+function renderContent(html: string, cta?: {href: string; label: string}) {
   return html.split("<!--hybana-interface-motion-->").map((part, index) => <div key={index}>
-    {index > 0 && <><WorkflowOverview /><InterfaceShowcase /></>}<div dangerouslySetInnerHTML={{ __html: part }}/>
+    {index > 0 && <><WorkflowOverview /><InterfaceShowcase cta={cta} /></>}<div dangerouslySetInnerHTML={{ __html: part }}/>
   </div>);
 }
 
 export default function HomePage() {
+  const t = maintenant();
+  const attente = avantOuverture(t);
+  const page = attente ? versionAttente(t) : { header: parts![1], before: beforeAvis, after: afterAvis };
+  const cta = attente ? { href: "#liste-attente", label: "Rejoindre la liste d’attente" } : undefined;
   return <>
     <SoftwareJsonLd />
-    <div dangerouslySetInnerHTML={{ __html: parts![1] }} />
-    <main>
-      {renderContent(beforeAvis)}
+    <div dangerouslySetInnerHTML={{ __html: page.header }} />
+    <main data-lancement={attente ? "attente" : "ouvert"}>
+      {renderContent(page.before, cta)}
       <FeatureWorkspace />
       <AvisSection />
-      {renderContent(afterAvis)}
+      {renderContent(page.after, cta)}
     </main>
     <div dangerouslySetInnerHTML={{ __html: parts![3] }} />
-    <LandingEnhancements /><HeroVsl />
+    <LandingEnhancements /><HeroVsl />{attente && <AttenteLancement />}
   </>;
 }

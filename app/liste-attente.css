@@ -1,0 +1,30 @@
+/* Compte à rebours et liste d'attente dans le héros (13/12/2026), charte sombre. */
+.la-bloc { margin-top: 26px; max-width: 480px; scroll-margin-top: 110px; }
+.oi-page .la-titre { margin: 0 0 12px; color: var(--sb-accent); font-size: .9rem; font-weight: 500; }
+.la-compteur { display: flex; gap: 8px; margin-bottom: 16px; }
+.la-unite { flex: 1; max-width: 86px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px 8px;
+  border: 1px solid var(--sb-filet-fort); border-radius: 12px; background: var(--sb-carte); }
+.la-unite b { color: var(--sb-texte); font-size: 1.55rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.la-unite small { color: var(--sb-texte-3); font-size: .72rem; }
+.la-form { display: flex; gap: 10px; }
+.la-form[hidden] { display: none; }
+.la-form input { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--sb-filet-fort);
+  background: var(--sb-carte); color: var(--sb-texte); font: inherit; font-size: 1rem; }
+.la-form input::placeholder { color: var(--sb-texte-3); }
+.la-form input:focus { outline: none; border-color: var(--sb-accent); box-shadow: 0 0 0 3px rgba(169,171,232,.18); }
+.la-form button { height: 50px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--sb-texte); color: #0b0b0c;
+  font: inherit; font-weight: 600; font-size: .98rem; cursor: pointer; white-space: nowrap; }
+.la-form button:hover { background: #fff; }
+.la-form button:disabled { opacity: .6; cursor: progress; }
+.oi-page .la-merci { margin: 0; padding: 14px 18px; border: 1px solid var(--sb-filet-fort); border-radius: 12px; background: var(--sb-carte); color: var(--sb-texte); }
+.oi-page .la-erreur { margin: 10px 0 0; color: #f0a3a3; font-size: .9rem; }
+.oi-page .la-note { margin: 12px 0 0; font-size: .82rem; color: var(--sb-texte-3); }
+.la-note a { color: var(--sb-texte-2); text-decoration: underline; text-underline-offset: 3px; }
+.la-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 620px) {
+  .la-bloc { margin-left: auto; margin-right: auto; width: 100%; }
+  .la-compteur { justify-content: center; }
+  .la-form { flex-direction: column; }
+  .la-form input { flex: none; width: 100%; }
+  .la-form button { width: 100%; }
+}
