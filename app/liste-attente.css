@@ -21,9 +21,12 @@
 .oi-page .la-note { margin: 12px 0 0; font-size: .82rem; color: var(--sb-texte-3); }
 .la-note a { color: var(--sb-texte-2); text-decoration: underline; text-underline-offset: 3px; }
 .la-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 620px) {
+/* Le héros passe en colonne centrée sous 1024 px (hero-motion.css) : le bloc suit. */
+@media (max-width: 1024px) {
   .la-bloc { margin-left: auto; margin-right: auto; width: 100%; }
   .la-compteur { justify-content: center; }
+}
+@media (max-width: 620px) {
   .la-form { flex-direction: column; }
   .la-form input { flex: none; width: 100%; }
   .la-form button { width: 100%; }
