@@ -41,7 +41,10 @@ test("avant 8 h : compte à rebours, liste d'attente, boutons vers la liste", as
   assert.match(html, /href="#liste-attente" class="btn btn--primary btn--sm nav__cta"/);
   assert.match(html, /href="#liste-attente" class="mega-cta"/);
   assert.doesNotMatch(html, /oi-hero__actions/);
-  assert.match(html, /class="nav__login"/, "« Se connecter » reste vers l'app");
+  assert.doesNotMatch(html, /nav__login/, "pas de « Se connecter » avant l'heure");
+  const versApp = [...html.matchAll(/href="(https:\/\/app\.hybana\.com[^"]*)"/g)].map(m => m[1]);
+  assert.deepEqual(versApp.filter(u => !u.startsWith("https://app.hybana.com/legal/")), [], "seuls les liens légaux mènent à l'app");
+  assert.ok(versApp.length >= 2, "liens légaux présents");
 });
 
 test("à partir de 8 h : landing normale, boutons vers l'app", async () => {
@@ -51,4 +54,5 @@ test("à partir de 8 h : landing normale, boutons vers l'app", async () => {
   assert.match(html, /<a href="https:\/\/app\.hybana\.com" class="btn btn--primary btn--sm nav__cta">Commencer gratuitement/);
   assert.match(html, /class="oi-hero__actions"><a href="https:\/\/app\.hybana\.com"/);
   assert.match(html, /href="https:\/\/app\.hybana\.com" class="mega-cta"/);
+  assert.match(html, /<a href="https:\/\/app\.hybana\.com" class="nav__login">Se connecter<\/a>/);
 });

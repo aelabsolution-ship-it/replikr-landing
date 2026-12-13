@@ -36,14 +36,16 @@ if (afterAvis === undefined) throw new Error("Missing avis section marker");
 const heroActions = /<div class="oi-hero__actions">[\s\S]*?<\/div><p class="solo-trial">[\s\S]*?<\/p>/;
 if (!heroActions.test(beforeAvis)) throw new Error("Missing hero actions");
 const ctaNav = `<a href="${appUrl}" class="btn btn--primary btn--sm nav__cta">Commencer gratuitement</a>`;
+const connexion = `<a href="${appUrl}" class="nav__login">Se connecter</a>`;
 const ctaFin = `<a href="${appUrl}" class="mega-cta"><span>Commencer `;
-if (!parts[1].includes(ctaNav) || !afterAvis.includes(ctaFin)) throw new Error("Missing signup buttons");
+if (!parts[1].includes(ctaNav) || !parts[1].includes(connexion) || !afterAvis.includes(ctaFin)) throw new Error("Missing signup buttons");
 
 // Avant l'ouverture : compte à rebours et liste d'attente dans le héros, les boutons
-// d'inscription y mènent. « Se connecter » garde le lien vers l'app (l'app reste ouverte).
+// d'inscription y mènent. Aucun lien vers l'app, « Se connecter » compris : avant l'heure,
+// l'app ne s'ouvre que par son lien direct (Ludovic, 13/12). Les pages légales restent liées.
 function versionAttente(t: number) {
   return {
-    header: parts![1].replace(ctaNav, `<a href="#liste-attente" class="btn btn--primary btn--sm nav__cta">Rejoindre la liste</a>`),
+    header: parts![1].replace(connexion, "").replace(ctaNav, `<a href="#liste-attente" class="btn btn--primary btn--sm nav__cta">Rejoindre la liste</a>`),
     before: beforeAvis.replace(heroActions, blocListeAttente(t)),
     after: afterAvis.replace(ctaFin, `<a href="#liste-attente" class="mega-cta"><span>Me prévenir `),
   };
