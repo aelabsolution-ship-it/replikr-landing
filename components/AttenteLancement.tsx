@@ -31,34 +31,36 @@ export default function AttenteLancement() {
     const form = bloc.querySelector<HTMLFormElement>("form");
     const merci = bloc.querySelector<HTMLElement>(".la-merci");
     const erreur = bloc.querySelector<HTMLElement>(".la-erreur");
+    const montrer = (ok: boolean, message?: string) => {
+      if (ok) { if (form) form.hidden = true; if (merci) merci.hidden = false; if (erreur) erreur.hidden = true; }
+      else if (erreur) { if (message) erreur.textContent = message; erreur.hidden = false; }
+    };
+    // Retour d'un envoi sans JavaScript (/api/liste-attente redirige avec ?inscrit=1 ou 0).
+    const retour = new URLSearchParams(window.location.search).get("inscrit");
+    if (retour) montrer(retour === "1");
+
     const envoyer = async (event: SubmitEvent) => {
       if (!form) return;
-      const email = String(new FormData(form).get("fields[email]") || "").trim();
-      if (!email) return;
-      const action = form.getAttribute("action") || "";
       event.preventDefault();
-      if (action.startsWith("mailto:")) {
-        // Pas encore de formulaire MailerLite : e-mail prérempli, rien n'est stocké ici.
-        const corps = encodeURIComponent(`Préviens-moi à l'ouverture de Hybana : ${email}`);
-        window.location.href = `${action}&body=${corps}`;
-      } else {
-        const bouton = form.querySelector("button");
-        if (bouton) bouton.disabled = true;
-        try {
-          const donnees = new FormData();
-          donnees.append("fields[email]", email);
-          donnees.append("ml-submit", "1");
-          donnees.append("anticsrf", "true");
-          await fetch(action, { method: "POST", body: donnees, mode: "no-cors" });
-        } catch {
-          if (erreur) erreur.hidden = false;
-          if (bouton) bouton.disabled = false;
-          return;
-        }
-      }
-      form.hidden = true;
+      const donnees = new FormData(form);
+      const email = String(donnees.get("email") || "").trim();
+      if (!email) return;
+      const bouton = form.querySelector("button");
+      if (bouton) bouton.disabled = true;
       if (erreur) erreur.hidden = true;
-      if (merci) merci.hidden = false;
+      try {
+        const r = await fetch("/api/liste-attente", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, page: window.location.href, website: String(donnees.get("website") || "") }),
+        });
+        const corps = await r.json().catch(() => null);
+        if (r.ok && corps?.ok) montrer(true);
+        else montrer(false, corps?.error);
+      } catch {
+        montrer(false);
+      }
+      if (bouton) bouton.disabled = false;
     };
     form?.addEventListener("submit", envoyer);
     return () => { window.clearInterval(minuterie); form?.removeEventListener("submit", envoyer); };
