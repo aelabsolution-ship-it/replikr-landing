@@ -1,7 +1,9 @@
 // Liste d'attente de la sortie V2 : chaque adresse part dans le Google Sheet des leads
-// d'Aelab (même Apps Script que aelabsolution.com), onglet « Hybana liste d'attente ».
+// d'Aelab (même Apps Script que aelabsolution.com), onglet « Hybana liste d'attente »,
+// puis dans le groupe MailerLite du même nom (lib/mailerlite.ts).
 // Hybana ne garde rien. LEAD_WEBHOOK_URL = URL /exec de l'Apps Script (variable Railway).
 import { NextResponse } from "next/server";
+import { ajouterAuGroupe } from "@/lib/mailerlite";
 
 export const dynamic = "force-dynamic";
 
@@ -69,5 +71,8 @@ export async function POST(request: Request) {
     console.error("[liste-attente] envoi au Sheet impossible :", (err as Error).message);
     return reponse(false, 502, "L’inscription n’est pas passée. Réessaie dans un instant.");
   }
+  // L'adresse est déjà dans le Sheet : un échec MailerLite ne bloque pas l'inscription.
+  await ajouterAuGroupe(email, ONGLET)
+    .catch(err => console.error("[liste-attente] MailerLite :", (err as Error).message));
   return reponse(true);
 }
