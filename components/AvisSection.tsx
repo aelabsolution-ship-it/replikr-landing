@@ -11,18 +11,18 @@ const AVIS: Avis[] = [
   {
     name: "Fatimata",
     role: "Consultante et architecte CRM",
-    testimonial: "Avant, je passais mes dimanches à écrire. Maintenant, je dépose ma vidéo et tout est prêt en 20 minutes.",
+    testimonial: "Avant, je passais mes dimanches à écrire. Maintenant, je dépose ma dernière vidéo et j’ai tout en 20 minutes. Je relis, j’ajuste deux phrases, c’est prêt.",
     imgSrc: "/avis/fatimata.webp",
   },
   {
     name: "Maxime",
     role: "Webdesigner",
-    testimonial: "Une note vocale le matin en marchant. L’après-midi, mon post LinkedIn et mon carrousel sont prêts. Je ne pensais pas que ce serait aussi simple.",
+    testimonial: "Une note vocale enregistrée en marchant le matin, et l’après-midi j’ai mon post LinkedIn et mon carrousel Instagram. Je ne m’attendais pas à ce que ce soit aussi simple.",
   },
   {
     name: "François",
     role: "Consultant SEO",
-    testimonial: "Les textes sonnent comme moi. Mes abonnés ne voient aucune différence, sauf que je publie trois fois plus.",
+    testimonial: "Ce qui m’a convaincu, c’est que les textes sonnent comme moi. Mes abonnés ne voient aucune différence, sauf que je publie trois fois plus.",
   },
   {
     // À REMPLACER par l'avis réel de Catherine.
@@ -33,17 +33,17 @@ const AVIS: Avis[] = [
     provisoire: true,
   },
   {
-    // Avis réel de Jessica (28 sept.), raccourci le 12 déc. avec l'accord des testeurs.
+    // Avis réel de Jessica (28 sept.), ajusté le 15 déc. avec l'accord des testeurs.
     name: "Jessica",
     role: "System designer",
-    testimonial: "Je manquais de temps et de connaissances pour créer du contenu pertinent. Hybana fait toute la différence.",
+    testimonial: "Entre le manque de temps et le manque de connaissances pour créer du contenu vraiment pertinent, ce n’est pas évident de s’y tenir. C’est là que Hybana fait toute la différence.",
     imgSrc: "/avis/jessica.webp",
   },
   {
-    // Avis réel d'Arthur (27 sept.), publication accordée, raccourci le 12 déc.
+    // Avis réel d'Arthur (27 sept.), publication accordée, ajusté le 15 déc. avec son accord.
     name: "Arthur",
     role: "Conseiller en IA",
-    testimonial: "L’interface est fluide, sans friction. Et le calendrier change tout : la semaine entière d’un coup d’œil.",
+    testimonial: "L’interface est fluide : on passe d’une étape à l’autre sans friction. Et le calendrier fait la différence : tous les posts de la semaine, jour par jour, d’un coup d’œil.",
     imgSrc: "/avis/arthur.webp",
   },
 ];
