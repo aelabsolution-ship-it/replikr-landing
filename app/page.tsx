@@ -6,12 +6,10 @@ import AvisSection from "@/components/AvisSection";
 import HeroVsl from "@/components/HeroVsl";
 import SoftwareJsonLd from "@/components/SoftwareJsonLd";
 import AttenteLancement from "@/components/AttenteLancement";
-import { avantOuverture, maintenant } from "@/lib/lancement";
+import { LISTE_ATTENTE } from "@/lib/lancement";
 import { blocListeAttente } from "@/lib/liste-attente";
 import InterfaceShowcase, { WorkflowOverview } from "@/components/InterfaceShowcase";
 
-// Rendue à chaque requête : la bascule de l'ouverture (lib/lancement.ts) se fait à l'heure
-// du serveur, sans déploiement. Le HTML de base reste lu une seule fois.
 export const dynamic = "force-dynamic";
 export const metadata = { title: { absolute: "Hybana" } };
 
@@ -40,13 +38,11 @@ const connexion = `<a href="${appUrl}" class="nav__login">Se connecter</a>`;
 const ctaFin = `<a href="${appUrl}" class="mega-cta"><span>Commencer `;
 if (!parts[1].includes(ctaNav) || !parts[1].includes(connexion) || !afterAvis.includes(ctaFin)) throw new Error("Missing signup buttons");
 
-// Avant l'ouverture : compte à rebours et liste d'attente dans le héros, les boutons
-// d'inscription y mènent. Aucun lien vers l'app, « Se connecter » compris : avant l'heure,
-// l'app ne s'ouvre que par son lien direct (Ludovic, 13/12). Les pages légales restent liées.
-function versionAttente(t: number) {
+// Les appels à l’inscription mènent au formulaire. Les pages légales restent accessibles.
+function versionAttente() {
   return {
     header: parts![1].replace(connexion, "").replace(ctaNav, `<a href="#liste-attente" class="btn btn--primary btn--sm nav__cta">Rejoindre la liste</a>`),
-    before: beforeAvis.replace(heroActions, blocListeAttente(t)),
+    before: beforeAvis.replace(heroActions, blocListeAttente()),
     after: afterAvis.replace(ctaFin, `<a href="#liste-attente" class="mega-cta"><span>Me prévenir `),
   };
 }
@@ -58,9 +54,8 @@ function renderContent(html: string, cta?: {href: string; label: string}) {
 }
 
 export default function HomePage() {
-  const t = maintenant();
-  const attente = avantOuverture(t);
-  const page = attente ? versionAttente(t) : { header: parts![1], before: beforeAvis, after: afterAvis };
+  const attente = LISTE_ATTENTE;
+  const page = attente ? versionAttente() : { header: parts![1], before: beforeAvis, after: afterAvis };
   const cta = attente ? { href: "#liste-attente", label: "Rejoindre la liste d’attente" } : undefined;
   return <>
     <SoftwareJsonLd />
