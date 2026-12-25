@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start -p ${PORT:-3000}",
     "lint": "next lint",
-    "test:lancement": "node --test tests/lancement.test.mjs"
+    "test:lancement": "node --test tests/lancement.test.mjs",
+    "test:landing": "node --test tests/landing.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
