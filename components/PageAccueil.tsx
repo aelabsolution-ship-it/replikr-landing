@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import LandingEnhancements from "@/components/LandingEnhancements";
@@ -57,13 +58,13 @@ function versionLanding() {
   };
 }
 
-function renderContent(html: string, cta?: {href: string; label: string}) {
+function renderContent(html: string, cta?: {href: string; label: string}, scenes?: Record<string, ReactNode>) {
   return html.split("<!--hybana-interface-motion-->").map((part, index) => <div key={index}>
-    {index > 0 && <><WorkflowOverview /><InterfaceShowcase cta={cta} /></>}<div dangerouslySetInnerHTML={{ __html: part }}/>
+    {index > 0 && <><WorkflowOverview /><InterfaceShowcase cta={cta} scenes={scenes} /></>}<div dangerouslySetInnerHTML={{ __html: part }}/>
   </div>);
 }
 
-export default function PageAccueil({ landing = false }: { landing?: boolean }) {
+export default function PageAccueil({ landing = false, scenes }: { landing?: boolean; scenes?: Record<string, ReactNode> }) {
   const attente = LISTE_ATTENTE;
   const page = !attente ? { header: parts![1], before: beforeAvis, after: afterAvis } : landing ? versionLanding() : versionAttente();
   const cta = attente ? { href: landing ? "/#liste-attente" : "#liste-attente", label: "Rejoindre la liste d’attente" } : undefined;
@@ -71,7 +72,7 @@ export default function PageAccueil({ landing = false }: { landing?: boolean }) 
     {!landing && <SoftwareJsonLd />}
     <div dangerouslySetInnerHTML={{ __html: page.header }} />
     <main data-lancement={attente ? "attente" : "ouvert"}>
-      {renderContent(page.before, cta)}
+      {renderContent(page.before, cta, scenes)}
       <FeatureWorkspace />
       <AvisSection />
       {renderContent(page.after, cta)}
